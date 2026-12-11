@@ -40,8 +40,15 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
   assert.equal(await atom.getAttribute('target'),'_blank');
   assert.equal(await atom.innerText(),'');
   assert.equal(await atom.evaluate(el=>getComputedStyle(el).animationName),'atom-drift');
+  const electrons=atom.locator('.atom-electron');
+  assert.equal(await electrons.count(),3);
+  const transforms=()=>electrons.evaluateAll(els=>els.map(el=>getComputedStyle(el).transform));
+  const first=await transforms();
+  assert(first.every(x=>x!=='none'));
+  await p.waitForFunction(initial=>Array.from(document.querySelectorAll('.atom-electron')).every((el,i)=>getComputedStyle(el).transform!==initial[i]),first);
   await p.keyboard.press('Shift+P');
   assert.equal(await atom.evaluate(el=>getComputedStyle(el).animationPlayState),'paused');
+  assert(await electrons.evaluateAll(els=>els.every(el=>getComputedStyle(el).animationPlayState==='paused')));
   await p.keyboard.press('Shift+P');
   assert.equal(await atom.evaluate(el=>getComputedStyle(el).animationPlayState),'running');
   await atom.focus();
@@ -78,6 +85,7 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
   const rect=await mobileAtom.boundingBox();
   assert(rect && rect.width>=44 && rect.x>=0 && rect.x+rect.width<=390);
   assert.equal(await mobileAtom.evaluate(el=>getComputedStyle(el).animationName),'none');
+  assert(await mobileAtom.locator('.atom-electron').evaluateAll(els=>els.every(el=>getComputedStyle(el).animationName==='none')));
   await mobile.locator('[data-project=legal]').tap();await mobile.getByRole('dialog').waitFor();
   assert.deepEqual(errors,[]);
  }finally{await browser?.close();child?.kill('SIGTERM');}

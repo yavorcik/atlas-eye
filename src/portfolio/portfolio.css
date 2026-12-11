@@ -269,7 +269,7 @@ body:has(.map[data-paused]) .planet-surface{animation-play-state:paused}
 
 /* A free-floating link, not another project planet or header. */
 .screen-reader-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
-.github-atom{position:absolute;z-index:3;inset-block-start:0;inset-inline-end:5%;display:grid;place-items:center;
+.github-atom{position:absolute;z-index:3;inset-block-start:22%;inset-inline-start:67%;display:grid;place-items:center;
  width:clamp(58px,6.2vw,84px);aspect-ratio:1;border-radius:50%;color:#99d4f5;
  background:radial-gradient(circle,#598abd35 0%,#598abd0b 47%,transparent 70%);
  animation:atom-drift 9s ease-in-out infinite alternate}
@@ -277,9 +277,18 @@ body:has(.map[data-paused]) .planet-surface{animation-play-state:paused}
 .atom-orbits{width:100%;filter:drop-shadow(0 0 5px #87cfff81);animation:atom-precession 26s ease-in-out infinite alternate}
 .atom-core{width:32%;color:#eef7ff;filter:drop-shadow(0 0 7px #a6deffa8)}
 .github-atom:is(:hover,:focus-visible){color:#e6f8ff;animation-play-state:paused}
-.github-atom:is(:hover,:focus-visible) .atom-orbits,.map[data-paused] .github-atom,.map[data-paused] .atom-orbits{animation-play-state:paused}
+.github-atom:is(:hover,:focus-visible) .atom-orbits,.map[data-paused] .github-atom,
+.map[data-paused] .atom-orbits,.map[data-paused] .atom-electron{animation-play-state:paused}
 @keyframes atom-drift{from{transform:translate(0,0)}to{transform:translate(-9px,11px)}}
 @keyframes atom-precession{from{transform:rotate(-11deg)}to{transform:rotate(13deg)}}
 @media(min-width:851px){main{min-height:100svh}}
-@media(max-width:850px){.github-atom{inset-inline-end:0}.map{margin-top:14px}}
-@media(prefers-reduced-motion:reduce){.github-atom,.atom-orbits{animation:none}}
+@media(max-width:850px){.github-atom{inset-block-start:13px;inset-inline-start:auto;inset-inline-end:4%}.map{margin-top:14px}}
+@media(max-width:360px){.github-atom{inset-inline-end:0}}
+/* The dots follow the same 35×13 ellipses drawn in the icon. */
+@property --electron-phase{syntax:"<angle>";inherits:false;initial-value:0deg}
+.atom-electron{--electron-phase:var(--phase);transform:translate(calc(35px * cos(var(--electron-phase))),calc(13px * sin(var(--electron-phase))));animation:electron-orbit var(--period) linear infinite}
+.electron-a{--phase:16deg;--period:4.6s}
+.electron-b{--phase:134deg;--period:6.1s;animation-direction:reverse}
+.electron-c{--phase:253deg;--period:7.4s}
+@keyframes electron-orbit{from{--electron-phase:var(--phase)}to{--electron-phase:calc(var(--phase) + 360deg)}}
+@media(prefers-reduced-motion:reduce){.github-atom,.atom-orbits,.atom-electron{animation:none}}
