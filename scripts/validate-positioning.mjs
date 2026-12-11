@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
 const app = readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8')
-const document = readFileSync(new URL('../index.html', import.meta.url), 'utf8')
+const document = readFileSync(new URL('../nuclear/index.html', import.meta.url), 'utf8')
 const publicText = `${app}\n${document}`.toLowerCase()
 
 for (const prohibited of [

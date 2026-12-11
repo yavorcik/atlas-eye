@@ -22,13 +22,19 @@
   force = true
 
 [[redirects]]
+  from = "/nuclear"
+  to = "/nuclear/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/part53-workspace"
-  to = "/index.html"
+  to = "/nuclear/index.html"
   status = 200
 
 [[redirects]]
   from = "/part53-workspace/"
-  to = "/index.html"
+  to = "/nuclear/index.html"
   status = 200
 
 [[redirects]]
@@ -64,42 +70,42 @@
 
 [[redirects]]
   from = "/mission-control/transportation"
-  to = "/index.html"
+  to = "/nuclear/index.html"
   status = 200
 
 [[redirects]]
   from = "/mission-control/transportation/"
-  to = "/index.html"
+  to = "/nuclear/index.html"
   status = 200
 
 [[redirects]]
   from = "/mission-control"
-  to = "/index.html"
+  to = "/nuclear/index.html"
   status = 200
 
 [[redirects]]
   from = "/mission-control/"
-  to = "/index.html"
+  to = "/nuclear/index.html"
   status = 200
 
 [[redirects]]
   from = "/mission-control/evidence"
-  to = "/index.html"
+  to = "/nuclear/index.html"
   status = 200
 
 [[redirects]]
   from = "/mission-control/evidence/"
-  to = "/index.html"
+  to = "/nuclear/index.html"
   status = 200
 
 [[redirects]]
   from = "/mission-control/nuclear-readiness"
-  to = "/index.html"
+  to = "/nuclear/index.html"
   status = 200
 
 [[redirects]]
   from = "/mission-control/nuclear-readiness/"
-  to = "/index.html"
+  to = "/nuclear/index.html"
   status = 200
 
 [[redirects]]
@@ -163,7 +169,7 @@
 
 [[redirects]]
   from = "/*"
-  to = "/index.html"
+  to = "/nuclear/index.html"
   status = 200
 
 # Revalidate the stable deck link when investor materials are corrected.
