@@ -194,3 +194,5 @@ input[aria-invalid="true"] { border: 2px solid #e84141; }
 .rule-impact-feature span{grid-row:span 2;display:block;padding:.14rem .4rem;border:1px solid #a9454c;border-radius:3px;color:#ffb9bd;font-weight:850;font-size:.76rem;letter-spacing:.08em}
 .rule-impact-feature strong{font-size:clamp(.94rem,2.8vw,1.05rem);line-height:1.25}
 .rule-impact-feature small{color:#c8bbc0;font-size:.82rem}
+
+.portfolio-back { position:absolute; z-index:9; top:1rem; left:1rem; }

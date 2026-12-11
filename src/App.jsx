@@ -413,7 +413,7 @@ function history(action, actor) {
 function Shell({ title, eyebrow = 'MISSION CONTROL', children }) {
   return <main className="workspace-shell">
     <header className="workspace-header">
-      <a className="brand" href="/" aria-label="AtlasEye Nuclear home"><span>A</span> ATLASEYE NUCLEAR</a>
+      <a className="brand" href="/nuclear/" aria-label="AtlasEye Nuclear home"><span>A</span> ATLASEYE NUCLEAR</a>
       <div className="workspace-breadcrumb"><span>{eyebrow}</span><strong>{title}</strong></div>
       <a className="button secondary compact" href="/mission-control/">Mission Control</a>
     </header>
@@ -423,6 +423,7 @@ function Shell({ title, eyebrow = 'MISSION CONTROL', children }) {
 
 function Cover() {
   return <main className="cover-page">
+    <a className="button secondary compact portfolio-back" href="/">← AtlasEye portfolio</a>
     <section className="cover-panel" aria-labelledby="cover-title">
       <p className="launch-kicker">ATLASEYE NUCLEAR</p>
       <HistoricalAtlasNuclearEye />
@@ -1729,7 +1730,7 @@ function esc(value) {
 }
 
 function Privacy() {
-  return <main><section className="section"><p className="eyebrow">PRIVACY NOTICE</p><h1>AtlasEye Nuclear inquiry privacy</h1><p>AtlasEye Nuclear is a business of L8FORCOURT. LLC, an Ohio limited liability company. L8FORCOURT. LLC operates this website and handles project-readiness inquiries.</p><p>AtlasEye Nuclear uses project-readiness inquiry information only to respond to the inquiry. Do not submit safeguards information, security-sensitive information, export-controlled technical data, proprietary reactor information, or controlled project records.</p><p>Submitting an inquiry does not create an attorney-client relationship, engineering engagement, project approval, regulatory submission, or authorization to proceed.</p><a className="button primary" href="/">Return to AtlasEye Nuclear</a></section></main>
+  return <main><section className="section"><p className="eyebrow">PRIVACY NOTICE</p><h1>AtlasEye Nuclear inquiry privacy</h1><p>AtlasEye Nuclear is a business of L8FORCOURT. LLC, an Ohio limited liability company. L8FORCOURT. LLC operates this website and handles project-readiness inquiries.</p><p>AtlasEye Nuclear uses project-readiness inquiry information only to respond to the inquiry. Do not submit safeguards information, security-sensitive information, export-controlled technical data, proprietary reactor information, or controlled project records.</p><p>Submitting an inquiry does not create an attorney-client relationship, engineering engagement, project approval, regulatory submission, or authorization to proceed.</p><a className="button primary" href="/nuclear/">Return to AtlasEye Nuclear</a></section></main>
 }
 
 function routeInfo(path) {

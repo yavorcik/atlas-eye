@@ -21,7 +21,7 @@ async function server() {
   throw new Error('preview did not start')
 }
 
-test('homepage restores the historical Atlas Nuclear launch eye and enters Mission Control once', async () => {
+test('dedicated Nuclear page preserves the historical Atlas Nuclear launch eye and enters Mission Control once', async () => {
   await import('node:fs/promises').then((fs) => fs.access('dist/index.html')).catch(() => { throw new Error('run npm run build before this browser test') })
   const child = await server()
   const browser = await chromium.launch({ headless: true })
@@ -33,7 +33,7 @@ test('homepage restores the historical Atlas Nuclear launch eye and enters Missi
   page.on('requestfailed', (request) => failed.push(request.url()))
 
   try {
-    await page.goto(`${BASE_URL}/`, { waitUntil: 'networkidle' })
+    await page.goto(`${BASE_URL}/nuclear/`, { waitUntil: 'networkidle' })
 
     await assertVisible(page, '[data-historical-atlas-eye="true"]')
     await assertVisible(page, `.launch-logo[src="${HISTORICAL_ASSET}"]`)
@@ -115,7 +115,7 @@ test('historical eye preserves a static reduced-motion presentation', async () =
   const page = await browser.newPage({ viewport: { width: 1366, height: 768 }, reducedMotion: 'reduce' })
 
   try {
-    await page.goto(`${BASE_URL}/`, { waitUntil: 'networkidle' })
+    await page.goto(`${BASE_URL}/nuclear/`, { waitUntil: 'networkidle' })
     await assertVisible(page, '[data-historical-atlas-eye="true"]')
     await assertVisible(page, '.launch-logo')
     await assertVisible(page, '[data-primary-cover-cta="true"]')

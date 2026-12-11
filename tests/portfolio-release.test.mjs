@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import test from 'node:test';
+import {chromium} from 'playwright';
+
+test('public portfolio and dedicated Nuclear page preserve existing routes',async()=>{
+ const base=process.env.ATLAS_PORTFOLIO_URL||'http://127.0.0.1:4391';
+ const child=process.env.ATLAS_PORTFOLIO_URL?null:spawn('./node_modules/.bin/vite',['preview','--host','127.0.0.1','--port','4391','--strictPort'],{stdio:'ignore'});
+ let browser;
+ try{
+  for(let i=0;i<60;i++){try{if((await fetch(base)).ok)break;}catch{}await new Promise(r=>setTimeout(r,100));}
+  browser=await chromium.launch({headless:true});
+  const p=await browser.newPage({viewport:{width:1440,height:1000}});
+  // Netlify injects its own review iframe only on Deploy Preview hosts.
+  const preview=new URL(base).hostname.startsWith('deploy-preview-');
+  const reviewFrame='https://app.netlify.com/cdp/';
+  if(preview)await p.route(reviewFrame+'**',route=>route.fulfill({contentType:'text/html',body:''}));
+  const errors=[],external=[];p.on('pageerror',e=>errors.push(e.message));
+  p.on('console',m=>{if(m.type()==='error'&&m.text().includes('Content Security Policy'))errors.push(m.text());});
+  p.on('request',r=>{if(!r.url().startsWith(base)&&/^https?:/.test(r.url())&&!(preview&&r.url().startsWith(reviewFrame)))external.push(r.url());});
+  await p.goto(base+'/');
+  assert.equal(await p.title(),'AtlasEye | Project Portfolio');
+  assert.equal(await p.locator('meta[name="robots"][content*="noindex"]').count(),0);
+  assert.equal(await p.locator('.planet-surface').count(),5);
+  assert.equal(await p.locator('.center image').getAttribute('href'),'/brand/portfolio-eye.png');
+  assert((await p.request.get(base+'/brand/portfolio-eye.png')).ok());
+  assert.equal(await p.locator('[data-project=nuclear]').getAttribute('href'),'/nuclear/');
+  assert.equal(await p.getByRole('link',{name:'GitHub ↗'}).getAttribute('href'),'https://github.com/yavorcik');
+  for(const [id,target] of [['clients','https://limbianlaw.com/'],['scout','/scout-demo/'],['moxie','/moxie-demo/'],['legal',null]]){
+   await p.locator('[data-project='+id+']').focus();await p.keyboard.press('Enter');
+   await p.getByRole('dialog').waitFor();
+   assert.equal(await p.locator('#project-action').getAttribute('href'),target);
+   assert.equal(await p.locator('#project-action').isVisible(),Boolean(target));
+   await p.keyboard.press('Escape');
+  }
+  assert.deepEqual(external,[]);
+  await p.emulateMedia({reducedMotion:'reduce'});
+  assert(await p.locator('.planet-surface').evaluateAll(xs=>xs.every(x=>getComputedStyle(x).animationName==='none')));
+  await p.locator('[data-project=nuclear]').focus();await p.keyboard.press('Enter');await p.waitForURL(url=>/^\/nuclear\/?$/.test(url.pathname));
+  await p.locator('[data-historical-atlas-eye]').waitFor();
+  assert.equal(await p.getByRole('link',{name:'← AtlasEye portfolio'}).getAttribute('href'),'/');
+  await p.locator('[data-primary-cover-cta]').click();
+  await p.waitForURL('**/mission-control/');
+  assert.equal(await p.getByRole('link',{name:'AtlasEye Nuclear home'}).getAttribute('href'),'/nuclear/');
+  for(const [path,title] of [['/privacy/','AtlasEye Nuclear inquiry privacy'],['/learn/','Atlas Learning'],['/scout-demo/','Scout'],['/moxie-demo/','Moxie'],['/rule-impact/','Atlas Nuclear Demo'],['/part53-workspace/','AtlasEye Nuclear']]){
+   await p.goto(base+path);
+   if(path==='/privacy/')await p.getByRole('heading',{name:title,exact:true}).waitFor();
+   else assert((await p.title()).includes(title),path);
+  }
+  const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+  await mobile.goto(base+'/');
+  assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await mobile.locator('[data-project=legal]').tap();await mobile.getByRole('dialog').waitFor();
+  assert.deepEqual(errors,[]);
+ }finally{await browser?.close();child?.kill('SIGTERM');}
+});
