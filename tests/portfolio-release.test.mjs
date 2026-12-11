@@ -61,12 +61,19 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
   await githubTab.waitForURL('https://github.com/yavorcik');
   await githubTab.close();
 
-  for(const [id,target] of [['clients','https://limbianlaw.com/'],['scout','/scout-demo/'],['moxie','/moxie-demo/'],['legal',null]]){
-   await p.locator('[data-project='+id+']').focus();await p.keyboard.press('Enter');
-   await p.getByRole('dialog').waitFor();
-   assert.equal(await p.locator('#project-action').getAttribute('href'),target);
-   assert.equal(await p.locator('#project-action').isVisible(),Boolean(target));
-   await p.keyboard.press('Escape');
+  for(const [id,target,title] of [
+   ['scout','/scout-demo/','Scout'],['moxie','/moxie-demo/','Moxie'],['legal','/atlas-legal/','Atlas Legal Workflows'],
+  ]){
+   await p.locator('[data-project='+id+']').focus();
+   await p.keyboard.press('Enter');
+   await p.waitForURL(base+target);
+   assert((await p.title()).includes(title),id);
+   if(id==='legal'){
+    await p.getByRole('heading',{name:title,exact:true}).waitFor();
+    assert.equal(await p.locator('.workflow li').count(),4);
+    await p.getByRole('link',{name:'← AtlasEye portfolio'}).click();
+    await p.waitForURL(base+'/');
+   }else await p.goto(base+'/');
   }
   assert.deepEqual(external,[]);
   await p.emulateMedia({reducedMotion:'reduce'});
@@ -90,7 +97,14 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
   assert(rect && rect.width>=44 && rect.x>=0 && rect.x+rect.width<390*.3);
   assert.equal(await mobileAtom.evaluate(el=>getComputedStyle(el).animationName),'none');
   assert(await mobileAtom.locator('.atom-electron').evaluateAll(els=>els.every(el=>getComputedStyle(el).animationName==='none')));
-  await mobile.locator('[data-project=legal]').tap();await mobile.getByRole('dialog').waitFor();
+  await mobile.locator('[data-project=legal]').tap();
+  await mobile.waitForURL(base+'/atlas-legal/');
+  assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  const clients=await browser.newPage({javaScriptEnabled:false});
+  await clients.goto(base+'/');
+  await clients.route('https://limbianlaw.com/',route=>route.fulfill({body:'Limbian Law destination'}));
+  await clients.locator('[data-project=clients]').click();
+  await clients.waitForURL('https://limbianlaw.com/');
   assert.deepEqual(errors,[]);
  }finally{await browser?.close();child?.kill('SIGTERM');}
 });
