@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 96">
+ <defs><pattern id="ice" width="192" height="96" patternUnits="userSpaceOnUse">
+  <path fill="none" opacity=".46" stroke="#a9f0ff" stroke-width="8" d="M-8 23C17 9 43 5 67 20S115 49 140 32s33-22 57-13M-10 63c25-8 50 0 70 8s34 7 54-3s49-21 86-7"/>
+  <path fill="none" opacity=".55" stroke="#163682" stroke-width="11" d="M-8 39c27-10 52-7 76 3s38 17 55 11s42-21 73-14M-7 82c30-7 42-9 69 0s44 15 70 1s42-9 64-5"/>
+  <g fill="#f1feff" opacity=".53"><ellipse cx="35" cy="16" rx="19" ry="4"/><ellipse cx="153" cy="30" rx="9" ry="3"/><ellipse cx="75" cy="73" rx="15" ry="4"/><ellipse cx="173" cy="59" rx="11" ry="3"/><ellipse cx="19" cy="63" rx="8" ry="2"/></g>
+ </pattern></defs><path fill="url(#ice)" d="M0 0h192v96H0z"/>
+</svg>

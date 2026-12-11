@@ -1,0 +1,28 @@
+:root{color-scheme:dark;--bg:#070a14;--text:#f3f7ff;--mute:#b7c7df;--line:#293b57;--ice:#8edbff;--red:#ff929b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;color:var(--text);background:radial-gradient(ellipse at 78% 24%,#111c38 0%,var(--bg) 56%);font:1rem/1.62 system-ui,sans-serif}
+main{width:min(1060px,100%);margin:auto;padding:29px clamp(18px,5vw,60px) 55px}
+a{color:inherit}a:focus-visible{outline:2px solid var(--red);outline-offset:5px}
+.back{display:inline-flex;min-height:44px;align-items:center;color:var(--mute);text-underline-offset:5px}
+.hero{display:grid;grid-template-columns:1.35fr .8fr;grid-template-areas:"copy planet";align-items:center;gap:clamp(16px,5vw,65px);padding:48px 0 43px}
+.intro{grid-area:copy}.intro p{max-width:58ch;color:var(--mute)}
+.intro .eyebrow{margin:0;color:var(--red);font:700 .76rem/1.5 ui-monospace,monospace;letter-spacing:.15em;text-transform:uppercase}
+h1{font-size:clamp(3.5rem,9vw,6.6rem);line-height:.98;letter-spacing:-.075em;margin:.12em 0 .22em}
+.intro .lead{font-size:clamp(1.18rem,2.3vw,1.55rem);max-width:34ch;color:var(--text);line-height:1.34}
+.actions{display:flex;flex-wrap:wrap;gap:11px;margin:24px 0 15px}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:9px 16px;border-radius:999px;border:1px solid var(--ice);background:var(--ice);color:#091426;font-weight:750;text-decoration:none}
+.button:hover{background:#c6eeff}.button.secondary{color:var(--text);background:transparent;border-color:#6682a9}.button.secondary:hover{background:#192846}
+.type{font-size:.82rem;font-weight:500;color:var(--mute)}
+.price{display:flex;flex-wrap:wrap;gap:5px 16px;font-size:.93rem;margin:0}.price strong{color:var(--text)}
+.orbit{grid-area:planet;position:relative;min-width:0;display:grid;place-items:center;height:clamp(205px,36vw,365px);isolation:isolate}
+.orbit:before,.orbit:after{position:absolute;content:"";width:95%;height:58%;border:1px solid #46639477;border-radius:50%;transform:rotate(-24deg);z-index:-1}
+.orbit:after{width:79%;height:45%;border-color:#46639450;transform:rotate(32deg)}
+.planet{width:min(83%,238px);aspect-ratio:1;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(circle at 29% 24%,#cbfaff,#297edb 30%,#10235a 65%,#06070c 95%);box-shadow:0 0 70px #55b9ff55,inset -20px -17px 32px #05060995;border:1px solid #b6daff4d}
+.planet:after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(ellipse at 32% 29%,#f5feff44,transparent 43%,#03050b8f 89%)}
+.clouds{position:absolute;inset:0;border-radius:inherit;background:url('/brand/gatecheck-clouds.svg') repeat-x 0 50%/384px 100%;mix-blend-mode:soft-light;animation:spin 22s linear infinite}
+@keyframes spin{to{background-position:-384px 50%}}
+.details{border-top:1px solid var(--line);padding-top:22px}.details h2{font-size:1.55rem;letter-spacing:-.025em;margin:0 0 16px}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 25px;margin:0 0 24px}dl>div{border-top:2px solid #3e71a3;padding-top:9px}dt{font-weight:750}dd{margin:4px 0 0;color:var(--mute)}
+.scope{max-width:75ch;color:var(--mute);margin:9px 0}.scope strong{color:var(--text)}.sample{color:var(--mute);font-size:.87rem;margin:.9rem 0 0}
+@media(max-width:620px){main{padding-top:14px}.hero{grid-template-areas:"planet" "copy";grid-template-columns:1fr;padding-top:4px;padding-bottom:32px;gap:4px}.orbit{width:min(210px,65%);height:142px;justify-self:center}.planet{width:min(61%,125px)}.intro .lead{margin:10px 0}.intro p{line-height:1.47}.actions{margin-top:18px}dl{grid-template-columns:1fr;gap:12px}}
+@media(prefers-reduced-motion:reduce){.clouds{animation:none}}
