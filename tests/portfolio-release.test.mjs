@@ -99,11 +99,12 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
   assert(await p.locator('.planet-surface').evaluateAll(xs=>xs.every(x=>getComputedStyle(x).animationName==='none')));
   await p.locator('[data-project=nuclear]').focus();await p.keyboard.press('Enter');await p.waitForURL(url=>/^\/nuclear\/?$/.test(url.pathname));
   await p.locator('[data-historical-atlas-eye]').waitFor();
-  assert.equal(await p.getByRole('link',{name:'← AtlasEye portfolio'}).getAttribute('href'),'/');
+  assert.equal(await p.getByRole('link',{name:'← AtlasEye portfolio'}).count(),0);
+  assert.equal(await p.getByRole('heading',{name:'Atlas Nuclear',exact:true}).count(),1);
   await p.locator('[data-primary-cover-cta]').click();
   await p.waitForURL('**/mission-control/');
   assert.equal(await p.getByRole('link',{name:'AtlasEye Nuclear home'}).getAttribute('href'),'/nuclear/');
-  for(const [path,title] of [['/privacy/','AtlasEye Nuclear inquiry privacy'],['/learn/','Atlas Learning'],['/scout-demo/','Scout'],['/moxie-demo/','Moxie'],['/rule-impact/','Atlas Nuclear Demo'],['/part53-workspace/','AtlasEye Nuclear']]){
+  for(const [path,title] of [['/privacy/','AtlasEye Nuclear inquiry privacy'],['/learn/','Atlas Learning'],['/scout-demo/','Scout'],['/moxie-demo/','Moxie'],['/rule-impact/','Atlas Nuclear Demo'],['/part53-workspace/','Atlas Nuclear']]){
    await p.goto(base+path);
    if(path==='/privacy/')await p.getByRole('heading',{name:title,exact:true}).waitFor();
    else assert((await p.title()).includes(title),path);
@@ -156,6 +157,17 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
    await mobile.locator('[data-project='+id+'] .planet').tap();
    await mobile.waitForURL(u=>u.href.replace(/\/$/,'')===target.replace(/\/$/,''));
    await mobile.goto(base+'/');
+  }
+  for(const width of [320,390,430]){
+   await mobile.setViewportSize({width,height:690});
+   await mobile.goto(base+'/nuclear/');
+   await mobile.locator('.launch-logo').waitFor();
+   const logo=await mobile.locator('.launch-logo').boundingBox();
+   assert(logo&&logo.x>=0&&logo.x+logo.width<=width,width);
+   assert(!/atlaseye/i.test(await mobile.locator('.cover-panel').innerText()));
+   assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   await mobile.getByRole('link',{name:'ENTER MISSION CONTROL'}).tap();
+   await mobile.waitForURL('**/mission-control/');
   }
   const clients=await browser.newPage({javaScriptEnabled:false});
   await clients.goto(base+'/');

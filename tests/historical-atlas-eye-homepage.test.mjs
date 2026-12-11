@@ -42,7 +42,7 @@ test('dedicated Nuclear page preserves the historical Atlas Nuclear launch eye a
     await assertVisible(page, '.launch-orbit.orbit-three')
     await assertVisible(page, '.launch-sweep')
     await assertVisible(page, '[data-primary-cover-cta="true"]')
-    await assertVisible(page, 'text=ENTER ATLASEYE')
+    await assertVisible(page, 'text=ENTER MISSION CONTROL')
 
     assert.equal(await page.locator('[data-active-eye="true"], .eye-core, .eye-aperture').count(), 0)
     assert.equal(await page.locator('.module-card').count(), 0)
