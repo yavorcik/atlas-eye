@@ -332,3 +332,16 @@ body:has(.map[data-paused]) .planet-surface{animation-play-state:paused}
   padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
  .map .connections .living-bit{font-size:9px;fill:#ff8991}
 }
+
+/* Gatecheck: a cold blue planet with its own living branch. */
+.gatecheck{
+ --p-light:#cbfaff;--p-mid:#297edb;--p-dark:#10235a;--p-glow:#55b9ff66;
+ --planet-day:22s;--planet-phase:-6s;--planet-size:62px;--planet-tile:url('/brand/gatecheck-clouds.svg');
+ grid-area:3/2;justify-self:center;align-items:center;text-align:center;margin:0;padding:4px 10px;
+}
+.connections [data-feed=gatecheck] .living-bit{fill:#ff8b99}
+.map:has(.gatecheck:is(:hover,:focus-visible)) [data-feed=gatecheck]{filter:drop-shadow(0 0 3px #ff233d)}
+@media(max-width:850px){
+ .map .gatecheck{--mobile-x:50%;--mobile-y:86%}
+ .map .scout,.map .moxie{--mobile-y:70%}
+}

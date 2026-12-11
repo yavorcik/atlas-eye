@@ -24,7 +24,11 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
   await p.goto(base+'/');
   assert.equal(await p.title(),'AtlasEye | Project Portfolio');
   assert.equal(await p.locator('meta[name="robots"][content*="noindex"]').count(),0);
-  assert.equal(await p.locator('.planet-surface').count(),5);
+  assert.equal(await p.locator('.planet-surface').count(),6);
+  const branch=p.locator('[data-feed=gatecheck] .living-bit');
+  assert(await branch.count()>=7);
+  const x=await branch.first().getAttribute('x');
+  await p.waitForFunction(previous=>document.querySelector('[data-feed=gatecheck] .living-bit')?.getAttribute('x')!==previous,x);
   const galaxyLayers=await p.locator('.galaxy-drift,.spacetime-field').evaluateAll(els=>els.map(el=>{
    const style=getComputedStyle(el);
    return [style.animationDuration,style.animationDirection];
@@ -94,6 +98,20 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
     await p.waitForURL(base+'/');
    }else await p.goto(base+'/');
   }
+  await p.locator('[data-project=gatecheck]').focus();
+  await p.keyboard.press('Enter');
+  await p.waitForURL(base+'/gatecheck/');
+  await p.getByRole('heading',{name:'Gatecheck',exact:true}).waitFor();
+  assert.match(await p.locator('main').innerText(),/\$1,500 fixed/);
+  const booking=p.getByRole('link',{name:'Book on Upwork'});
+  assert.equal(new URL(await booking.getAttribute('href')).pathname.split('-').at(-1),'2129755516643802954');
+  const pdf=await p.request.get(base+await p.getByRole('link',{name:'View sample report (PDF)'}).getAttribute('href'));
+  assert(pdf.ok());
+  assert.match(pdf.headers()['content-type'],/application\/pdf/);
+  assert.equal((await pdf.body()).subarray(0,5).toString(),'%PDF-');
+  assert.equal(await p.locator('form,input,iframe').count(),0);
+  await p.getByRole('link',{name:'← AtlasEye portfolio'}).click();
+  await p.waitForURL(base+'/');
   assert.deepEqual(external,[]);
   await p.emulateMedia({reducedMotion:'reduce'});
   assert(await p.locator('.planet-surface').evaluateAll(xs=>xs.every(x=>getComputedStyle(x).animationName==='none')));
@@ -139,23 +157,30 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
    });
    assert(!layout.overflow,width);
    assert(Math.abs(layout.eye.x+layout.eye.width/2-width/2)<2,width);
-   assert.equal(new Set(layout.starts).size,5,width);
+   assert.equal(new Set(layout.starts).size,6,width);
    for(const {box,label,hidden} of layout.points){
     assert(box.width>=44&&box.height>=44&&box.left>=0&&box.right<=width,width);
     assert(label.left>=0&&label.right<=width,width);
     assert.equal(hidden,'inset(50%)');
     assert(label.bottom<= (width===320?568:844),width);
    }
-   const [top,left,right,bottomLeft,bottomRight]=layout.points.map(p=>p.planet);
+   const [top,left,right,bottomLeft,bottomRight,gatecheck]=layout.points.map(p=>p.planet);
+   assert(gatecheck.top>layout.eye.bottom&&gatecheck.top>bottomLeft.top&&gatecheck.top>bottomRight.top,width);
+   assert(Math.abs(gatecheck.x+gatecheck.width/2-width/2)<2,width);
    assert(top.bottom<layout.eye.top&&left.left<layout.eye.left&&right.right>layout.eye.right,width);
    assert(bottomLeft.top>layout.eye.bottom&&bottomRight.top>layout.eye.bottom,width);
   }
   await mobile.setViewportSize({width:390,height:844});
   await mobile.route('https://limbianlaw.com/',route=>route.fulfill({body:'Limbian Law destination'}));
   for(const [id,target] of [['nuclear',base+'/nuclear/'],['legal',base+'/atlas-legal/'],
-   ['clients','https://limbianlaw.com/'],['scout',base+'/scout-demo/'],['moxie',base+'/moxie-demo/']]){
+   ['clients','https://limbianlaw.com/'],['scout',base+'/scout-demo/'],['moxie',base+'/moxie-demo/'],['gatecheck',base+'/gatecheck/']]){
    await mobile.locator('[data-project='+id+'] .planet').tap();
    await mobile.waitForURL(u=>u.href.replace(/\/$/,'')===target.replace(/\/$/,''));
+   if(id==='gatecheck'){
+    const book=await mobile.getByRole('link',{name:'Book on Upwork'}).boundingBox();
+    assert(book&&book.height>=44&&book.x+book.width<=390);
+    assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   }
    if(id==='legal'){
     const law='https://yavorciklaw.com/';
     await mobile.context().route(law,route=>route.fulfill({body:'Yavorcik Law public site'}));
