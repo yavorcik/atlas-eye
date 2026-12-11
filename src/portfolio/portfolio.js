@@ -46,9 +46,16 @@ stage.addEventListener('pointerleave', resetEye);
    tr.rx=cr.left+cr.width/2-tr.dx-(er.left+er.width/2);
    tr.ry=cr.top+cr.height/2-tr.dy-(er.top+er.height/2);
    if(mobile){
-    const x=er.left+er.width*.25-mr.left, y=er.bottom-mr.top-29, ex=cr.left-mr.left+10, ey=cr.top-tr.dy-mr.top+26;
-    const lane=6+i*3.5, gutter=Math.min(ey-10,y+97+i*5);
-    tr.path.setAttribute('d',`M${x} ${y} C${x-34} ${y+11} ${lane} ${y+30+i*5} ${lane} ${gutter} C${lane-5} ${gutter+(ey-gutter)*.39} ${lane+6} ${ey-20} ${lane} ${ey-8} Q${lane} ${ey} ${ex} ${ey}`);
+    // Each planet gets its own curved stream, anchored to the visible sphere.
+    const pr=tr.card.querySelector('.planet').getBoundingClientRect();
+    const ex=er.left+er.width/2-mr.left, ey=er.top+er.height/2-mr.top;
+    const px=pr.left+pr.width/2-tr.dx-mr.left, py=pr.top+pr.height/2-tr.dy-mr.top;
+    const vx=px-ex,vy=py-ey,d=Math.hypot(vx,vy)||1,ux=vx/d,uy=vy/d;
+    const eyeEdge=1/Math.hypot(ux/60,uy/44),planetEdge=pr.width/2+5;
+    const bx=ex+ux*eyeEdge,by=ey+uy*eyeEdge;
+    const tx=px-ux*planetEdge,ty=py-uy*planetEdge;
+    const curl=Math.min(18,(d-eyeEdge-planetEdge)*.24);
+    tr.path.setAttribute('d', `M${bx} ${by} Q${(bx+tx)/2-uy*curl} ${(by+ty)/2+ux*curl} ${tx} ${ty}`);
    }else{
     const ex=(er.left+er.width/2-mr.left)*sx, ey=(er.top+er.height/2-mr.top)*sy;
     const pr=tr.card.querySelector('.planet').getBoundingClientRect();
@@ -63,7 +70,7 @@ stage.addEventListener('pointerleave', resetEye);
    }
    const len=tr.path.getTotalLength();
    tr.samples=sample(tr,len);
-   const count=Math.max(7,Math.ceil(len/(mobile?12:i===0?14:12))), filamentCount=mobile||i===0?0:Math.max(4,Math.floor(count*.32));
+   const count=Math.max(mobile?3:7,Math.ceil(len/(mobile?11:i===0?14:12))), filamentCount=mobile||i===0?0:Math.max(4,Math.floor(count*.32));
    tr.group.querySelectorAll('.living-bit').forEach(el=>el.remove());
    tr.bits=[];
    for(const row of [0,-1,1]){

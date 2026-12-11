@@ -120,9 +120,43 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
   const satelliteRect=await mobileSatellite.boundingBox();
   assert(satelliteRect&&satelliteRect.width>=44&&satelliteRect.x>390*.7&&satelliteRect.x+satelliteRect.width<=390);
   assert.equal(await mobileSatellite.evaluate(el=>getComputedStyle(el).animationName),'none');
-  await mobile.locator('[data-project=legal]').tap();
-  await mobile.waitForURL(base+'/atlas-legal/');
-  assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  for(const width of [320,390,430,768]){
+   await mobile.setViewportSize({width,height:width===320?568:844});
+   await mobile.waitForFunction(()=>{
+    const map=document.querySelector('.map');
+    return Math.abs(Number(document.querySelector('.connections').getAttribute('viewBox').split(' ')[2])-map.clientWidth)<1;
+   });
+   const layout=await mobile.evaluate(()=>{
+    const rect=el=>el.getBoundingClientRect().toJSON();
+    const eye=rect(document.querySelector('.eye-stage'));
+    const points=[...document.querySelectorAll('[data-project]')].map(el=>({
+     id:el.dataset.project, box:rect(el), planet:rect(el.querySelector('.planet')),
+     label:rect(el.querySelector('h2')), hidden:getComputedStyle(el.querySelector('p')).clipPath
+    }));
+    const starts=[...document.querySelectorAll('.connections path')].map(p=>p.getAttribute('d').split(' Q')[0]);
+    return {eye,points,starts,overflow:document.documentElement.scrollWidth>innerWidth};
+   });
+   assert(!layout.overflow,width);
+   assert(Math.abs(layout.eye.x+layout.eye.width/2-width/2)<2,width);
+   assert.equal(new Set(layout.starts).size,5,width);
+   for(const {box,label,hidden} of layout.points){
+    assert(box.width>=44&&box.height>=44&&box.left>=0&&box.right<=width,width);
+    assert(label.left>=0&&label.right<=width,width);
+    assert.equal(hidden,'inset(50%)');
+    assert(label.bottom<= (width===320?568:844),width);
+   }
+   const [top,left,right,bottomLeft,bottomRight]=layout.points.map(p=>p.planet);
+   assert(top.bottom<layout.eye.top&&left.left<layout.eye.left&&right.right>layout.eye.right,width);
+   assert(bottomLeft.top>layout.eye.bottom&&bottomRight.top>layout.eye.bottom,width);
+  }
+  await mobile.setViewportSize({width:390,height:844});
+  await mobile.route('https://limbianlaw.com/',route=>route.fulfill({body:'Limbian Law destination'}));
+  for(const [id,target] of [['nuclear',base+'/nuclear/'],['legal',base+'/atlas-legal/'],
+   ['clients','https://limbianlaw.com/'],['scout',base+'/scout-demo/'],['moxie',base+'/moxie-demo/']]){
+   await mobile.locator('[data-project='+id+'] .planet').tap();
+   await mobile.waitForURL(u=>u.href.replace(/\/$/,'')===target.replace(/\/$/,''));
+   await mobile.goto(base+'/');
+  }
   const clients=await browser.newPage({javaScriptEnabled:false});
   await clients.goto(base+'/');
   await clients.route('https://limbianlaw.com/',route=>route.fulfill({body:'Limbian Law destination'}));

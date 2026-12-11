@@ -306,3 +306,29 @@ body:has(.map[data-paused]) .planet-surface{animation-play-state:paused}
 @media(max-width:850px){.upwork-satellite{inset-block-start:13px}}
 @media(max-width:360px){.upwork-satellite{inset-inline-end:2px}}
 @media(prefers-reduced-motion:reduce){.upwork-satellite,.satellite-craft,.satellite-beacon{animation:none}}
+
+/* A compact galaxy for touch screens, not a stacked list of projects. */
+@media(max-width:850px){
+ main{display:grid;align-items:center;min-height:100svh}
+ .map{display:block;position:relative;width:100%;max-width:580px;height:clamp(490px,88svh,640px);margin:0 auto;padding:0}
+ .map .center{position:absolute;left:50%;top:49%;width:clamp(172px,56vw,285px);margin:0;transform:translate(-50%,-50%);pointer-events:none}
+ .center .eye-stage,.center .eye-stage .eye-logo{width:100%;height:clamp(116px,37vw,166px)}
+ .eye-stage .eye-orbit{width:clamp(88px,29vw,128px);height:clamp(88px,29vw,128px)}
+ .eye-stage .eye-sweep{width:clamp(91px,30vw,131px);height:clamp(91px,30vw,131px)}
+ .map .card{position:absolute;left:var(--mobile-x);top:var(--mobile-y);transform:translate(-50%,-50%);
+  display:flex;align-items:center;justify-content:center;gap:0;width:108px;min-height:0;height:84px;
+  margin:0;padding:0;text-align:center;border:0;border-radius:50%;background:none;}
+ .map .nuclear{--mobile-x:50%;--mobile-y:19%}
+ .map .legal{--mobile-x:18%;--mobile-y:36%}
+ .map .clients{--mobile-x:82%;--mobile-y:36%}
+ .map .scout{--mobile-x:25%;--mobile-y:73%}
+ .map .moxie{--mobile-x:75%;--mobile-y:73%}
+ .map .planet{--planet-size:clamp(47px,14vw,65px)}
+ .map .nuclear .planet{--planet-size:clamp(49px,15vw,70px)}
+ .map .card h2{position:absolute;inset-inline:0;top:calc(50% + 36px);margin:0;max-width:none;
+  font-size:clamp(.8rem,3.6vw,1.05rem);line-height:1.15;white-space:nowrap;text-shadow:0 1px 7px #030308}
+ .map :is(.nuclear,.legal,.clients) h2{top:auto;bottom:calc(50% + 35px)}
+ .map .card .meta,.map .card p,.wide-project-label{position:absolute;width:1px;height:1px;
+  padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .map .connections .living-bit{font-size:9px;fill:#ff8991}
+}
