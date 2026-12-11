@@ -22,12 +22,6 @@
   force = true
 
 [[redirects]]
-  from = "/nuclear"
-  to = "/nuclear/"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/part53-workspace"
   to = "/nuclear/index.html"
   status = 200

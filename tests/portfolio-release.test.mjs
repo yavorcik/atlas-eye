@@ -11,9 +11,13 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
   for(let i=0;i<60;i++){try{if((await fetch(base)).ok)break;}catch{}await new Promise(r=>setTimeout(r,100));}
   browser=await chromium.launch({headless:true});
   const p=await browser.newPage({viewport:{width:1440,height:1000}});
+  // Netlify injects its own review iframe only on Deploy Preview hosts.
+  const preview=new URL(base).hostname.startsWith('deploy-preview-');
+  const reviewFrame='https://app.netlify.com/cdp/';
+  if(preview)await p.route(reviewFrame+'**',route=>route.fulfill({contentType:'text/html',body:''}));
   const errors=[],external=[];p.on('pageerror',e=>errors.push(e.message));
   p.on('console',m=>{if(m.type()==='error'&&m.text().includes('Content Security Policy'))errors.push(m.text());});
-  p.on('request',r=>{if(!r.url().startsWith(base)&&/^https?:/.test(r.url()))external.push(r.url());});
+  p.on('request',r=>{if(!r.url().startsWith(base)&&/^https?:/.test(r.url())&&!(preview&&r.url().startsWith(reviewFrame)))external.push(r.url());});
   await p.goto(base+'/');
   assert.equal(await p.title(),'AtlasEye | Project Portfolio');
   assert.equal(await p.locator('meta[name="robots"][content*="noindex"]').count(),0);
@@ -32,7 +36,7 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
   assert.deepEqual(external,[]);
   await p.emulateMedia({reducedMotion:'reduce'});
   assert(await p.locator('.planet-surface').evaluateAll(xs=>xs.every(x=>getComputedStyle(x).animationName==='none')));
-  await p.locator('[data-project=nuclear]').focus();await p.keyboard.press('Enter');await p.waitForURL('**/nuclear/');
+  await p.locator('[data-project=nuclear]').focus();await p.keyboard.press('Enter');await p.waitForURL(url=>/^\/nuclear\/?$/.test(url.pathname));
   await p.locator('[data-historical-atlas-eye]').waitFor();
   assert.equal(await p.getByRole('link',{name:'← AtlasEye portfolio'}).getAttribute('href'),'/');
   await p.locator('[data-primary-cover-cta]').click();
