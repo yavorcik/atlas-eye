@@ -294,13 +294,13 @@ body:has(.map[data-paused]) .planet-surface{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.github-atom,.atom-orbits,.atom-electron{animation:none}}
 
 /* Separate hiring link: a quiet counterweight to AtomGit. */
-.upwork-satellite{position:absolute;z-index:3;inset-block-start:0;inset-inline-end:4%;display:grid;place-items:center;width:clamp(58px,6.2vw,84px);aspect-ratio:1;border-radius:50%;text-decoration:none;background:radial-gradient(circle,#5de98a29,transparent 68%);animation:satellite-drift 11s ease-in-out infinite alternate}
+.upwork-satellite{position:absolute;z-index:3;inset-block-start:0;inset-inline-end:4%;display:grid;place-items:center;width:clamp(58px,6.2vw,84px);aspect-ratio:1;border-radius:50%;text-decoration:none;background:radial-gradient(circle,#5de98a29,transparent 68%);animation:satellite-drift 9s ease-in-out infinite alternate}
 .satellite-craft{width:100%;filter:drop-shadow(0 0 6px #74e3a177);animation:satellite-tilt 19s ease-in-out infinite alternate;pointer-events:none}
 .satellite-beacon{animation:satellite-beacon 4s ease-in-out infinite alternate}
 .upwork-satellite:is(:hover,:focus-visible) .satellite-craft{filter:drop-shadow(0 0 9px #adf6c2bb)}
 .upwork-satellite:focus-visible{outline:3px solid #fff;outline-offset:5px}
 .upwork-satellite:is(:hover,:focus-visible),.upwork-satellite:is(:hover,:focus-visible) .satellite-craft,.map[data-paused] .upwork-satellite,.map[data-paused] .satellite-craft,.map[data-paused] .satellite-beacon{animation-play-state:paused}
-@keyframes satellite-drift{from{transform:translate(0,0)}to{transform:translate(8px,10px)}}
+@keyframes satellite-drift{from{transform:translate(0,0)}55%{transform:translate(-11px,4px)}to{transform:translate(-18px,14px)}}
 @keyframes satellite-tilt{from{transform:rotate(-7deg)}to{transform:rotate(13deg)}}
 @keyframes satellite-beacon{from{opacity:.55}to{opacity:1}}
 @media(max-width:850px){.upwork-satellite{inset-block-start:13px}}

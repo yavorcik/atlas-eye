@@ -70,7 +70,11 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
    const a=el.getBoundingClientRect(),map=el.closest('.map').getBoundingClientRect();
    return a.left>map.left+map.width*.75&&a.right<=innerWidth&&a.top<map.top+32;
   }));
-  assert.equal(await satellite.evaluate(el=>getComputedStyle(el).animationName),'satellite-drift');
+  const drift=await satellite.evaluate(el=>{
+   const a=el.getAnimations().find(item=>item.animationName==='satellite-drift');
+   return {duration:a.effect.getTiming().duration,positions:a.effect.getKeyframes().map(k=>k.transform)};
+  });
+  assert.deepEqual(drift,{duration:9000,positions:['translate(0px)','translate(-11px, 4px)','translate(-18px, 14px)']});
   await p.context().route(offer,route=>route.fulfill({body:'Upwork offer destination'}));
   await satellite.focus();
   const [upworkTab]=await Promise.all([p.waitForEvent('popup'),p.keyboard.press('Enter')]);
