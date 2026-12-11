@@ -15,9 +15,12 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
   const preview=new URL(base).hostname.startsWith('deploy-preview-');
   const reviewFrame='https://app.netlify.com/cdp/';
   if(preview)await p.route(reviewFrame+'**',route=>route.fulfill({contentType:'text/html',body:''}));
+  const beacon='https://static.cloudflareinsights.com/beacon.min.js';
+  const production=new URL(base).hostname==='atlaseye.ai';
+  if(production)await p.route(beacon+'**',route=>route.fulfill({contentType:'text/javascript',body:''}));
   const errors=[],external=[];p.on('pageerror',e=>errors.push(e.message));
   p.on('console',m=>{if(m.type()==='error'&&m.text().includes('Content Security Policy'))errors.push(m.text());});
-  p.on('request',r=>{if(!r.url().startsWith(base)&&/^https?:/.test(r.url())&&!(preview&&r.url().startsWith(reviewFrame)))external.push(r.url());});
+  p.on('request',r=>{if(!r.url().startsWith(base)&&/^https?:/.test(r.url())&&!(preview&&r.url().startsWith(reviewFrame))&&!(production&&r.url().startsWith(beacon)))external.push(r.url());});
   await p.goto(base+'/');
   assert.equal(await p.title(),'AtlasEye | Project Portfolio');
   assert.equal(await p.locator('meta[name="robots"][content*="noindex"]').count(),0);
@@ -26,6 +29,12 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
   assert((await p.request.get(base+'/brand/portfolio-eye.png')).ok());
   assert.equal(await p.locator('[data-project=nuclear]').getAttribute('href'),'/nuclear/');
   assert.equal(await p.getByRole('link',{name:'GitHub ↗'}).getAttribute('href'),'https://github.com/yavorcik');
+  const github=await p.getByRole('link',{name:'GitHub ↗'}).evaluate(el=>{
+   const style=getComputedStyle(el);return {border:style.borderTopWidth,background:style.backgroundColor};
+  });
+  assert.deepEqual(github,{border:'0px',background:'rgba(0, 0, 0, 0)'});
+  assert.equal(await p.locator('.wordmark').evaluate(el=>getComputedStyle(el,'::before').content),'none');
+
   for(const [id,target] of [['clients','https://limbianlaw.com/'],['scout','/scout-demo/'],['moxie','/moxie-demo/'],['legal',null]]){
    await p.locator('[data-project='+id+']').focus();await p.keyboard.press('Enter');
    await p.getByRole('dialog').waitFor();
