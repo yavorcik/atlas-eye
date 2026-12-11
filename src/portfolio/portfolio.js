@@ -20,29 +20,6 @@ stage.addEventListener('pointermove', e => {
  stage.style.setProperty('--y', ((e.clientY - rect.top)/rect.height - .5) * 7 + 'px');
 });
 stage.addEventListener('pointerleave', resetEye);
-const projects = {
- nuclear:{name:'AtlasEye Nuclear', problem:'Project teams need to know what is ready, what is missing, and what evidence supports the next decision.',build:'A readiness workspace that links requirements to evidence and exposes the gaps before a decision is made.',see:'Nuclear gets a dedicated page, with the existing workspace separate from the portfolio home.',url:'https://atlaseye.ai/',cta:'View existing Nuclear site ↗'},
- legal:{name:'Atlas Legal Workflows',problem:'Small firms need to move from first contact to a finished client matter without losing track of details.',build:'An intake workflow that keeps individual interviews separate and brings submissions back for attorney review.',see:'Fictional example: a couple completes two private interviews. Atlas flags each submission for review. The attorney approves each document set before secure delivery. No client records are part of this preview.'},
- clients:{name:'Client Builds',problem:'A caller facing a charge needs a clear next step, not a maze of site menus.',build:'Limbian Law’s public site puts the office number, practice areas and court case finder within easy reach.',see:'See the live website. The phone receptionist and appointment booking are separate and still in testing.',url:'https://limbianlaw.com/',cta:'Visit Limbian Law ↗'},
- scout:{name:'Scout',problem:'A legal answer is hard to trust without a source you can check.',build:'A legal research workflow focused on original authorities and checking what a source actually supports.',see:'Watch the narrated Chapter 7 intake walkthrough using fictional data.',url:'/scout-demo/',cta:'Watch the Scout walkthrough ↗'},
- moxie:{name:'Moxie',problem:'After a transplant, it can be hard to keep track of questions and know what to raise with your care team.',build:'A transplant companion prototype that helps organize questions and prepare for conversations with clinicians.',see:'Watch the transplant follow-up walkthrough with fictional data. It is not medical advice.',url:'/moxie-demo/',cta:'Watch the Moxie walkthrough ↗'},
-};
-const dialog=document.querySelector('dialog'), title=document.querySelector('#project-title'), content=document.querySelector('#project-content'), action=document.querySelector('#project-action');
-const nuclear=document.querySelector('[data-project=nuclear]');
-function show(id){
- const p=projects[id]; if(!p)return;
- title.textContent=p.name; content.replaceChildren();
- for(const [label,value] of [['The problem',p.problem],['What I built',p.build],['See it for yourself',p.see]]){
-  const h=document.createElement('h3'), copy=document.createElement('p');h.textContent=label;copy.textContent=value;content.append(h,copy);
- }
- action.hidden=!p.url;
- if(p.url){action.href=p.url;action.textContent=p.cta;if(p.url.startsWith('https://')){action.target='_blank';action.rel='noopener noreferrer';}else{action.removeAttribute('target');action.removeAttribute('rel');}}else {action.removeAttribute('href');action.textContent='';action.removeAttribute('target');action.removeAttribute('rel');}
- if(!dialog.open)dialog.showModal();
-}
-for(const card of document.querySelectorAll('[data-project]')){
- card.addEventListener('click',e=>{if(card===nuclear||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();show(card.dataset.project);});
-}
-if(location.hash.startsWith('#') && projects[location.hash.slice(1)]) show(location.hash.slice(1));
 // Decorative only: each frame paints upright 0/1 glyphs along a living, tapered curve.
 {
  const ns='http://www.w3.org/2000/svg', narrow=matchMedia('(max-width:850px)');
