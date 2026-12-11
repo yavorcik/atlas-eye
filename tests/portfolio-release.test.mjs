@@ -34,12 +34,21 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
   assert.equal(await p.locator('.center image').getAttribute('href'),'/brand/portfolio-eye.png');
   assert((await p.request.get(base+'/brand/portfolio-eye.png')).ok());
   assert.equal(await p.locator('[data-project=nuclear]').getAttribute('href'),'/nuclear/');
-  assert.equal(await p.getByRole('link',{name:'GitHub ↗'}).getAttribute('href'),'https://github.com/yavorcik');
-  const github=await p.getByRole('link',{name:'GitHub ↗'}).evaluate(el=>{
-   const style=getComputedStyle(el);return {border:style.borderTopWidth,background:style.backgroundColor};
-  });
-  assert.deepEqual(github,{border:'0px',background:'rgba(0, 0, 0, 0)'});
-  assert.equal(await p.locator('.wordmark').evaluate(el=>getComputedStyle(el,'::before').content),'none');
+  assert.equal(await p.locator('header,.banner,.wordmark').count(),0);
+  const atom=p.getByRole('link',{name:'GitHub profile'});
+  assert.equal(await atom.getAttribute('href'),'https://github.com/yavorcik');
+  assert.equal(await atom.getAttribute('target'),'_blank');
+  assert.equal(await atom.innerText(),'');
+  assert.equal(await atom.evaluate(el=>getComputedStyle(el).animationName),'atom-drift');
+  await p.keyboard.press('Shift+P');
+  assert.equal(await atom.evaluate(el=>getComputedStyle(el).animationPlayState),'paused');
+  await p.keyboard.press('Shift+P');
+  assert.equal(await atom.evaluate(el=>getComputedStyle(el).animationPlayState),'running');
+  await atom.focus();
+  await p.context().route('https://github.com/yavorcik',route=>route.fulfill({body:'GitHub destination'}));
+  const [githubTab]=await Promise.all([p.waitForEvent('popup'),p.keyboard.press('Enter')]);
+  await githubTab.waitForURL('https://github.com/yavorcik');
+  await githubTab.close();
 
   for(const [id,target] of [['clients','https://limbianlaw.com/'],['scout','/scout-demo/'],['moxie','/moxie-demo/'],['legal',null]]){
    await p.locator('[data-project='+id+']').focus();await p.keyboard.press('Enter');
@@ -65,6 +74,10 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
   const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
   await mobile.goto(base+'/');
   assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  const mobileAtom=mobile.getByRole('link',{name:'GitHub profile'});
+  const rect=await mobileAtom.boundingBox();
+  assert(rect && rect.width>=44 && rect.x>=0 && rect.x+rect.width<=390);
+  assert.equal(await mobileAtom.evaluate(el=>getComputedStyle(el).animationName),'none');
   await mobile.locator('[data-project=legal]').tap();await mobile.getByRole('dialog').waitFor();
   assert.deepEqual(errors,[]);
  }finally{await browser?.close();child?.kill('SIGTERM');}
