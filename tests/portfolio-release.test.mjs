@@ -39,6 +39,10 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
   assert.equal(await atom.getAttribute('href'),'https://github.com/yavorcik');
   assert.equal(await atom.getAttribute('target'),'_blank');
   assert.equal(await atom.innerText(),'');
+  assert(await atom.evaluate(el=>{
+   const a=el.getBoundingClientRect(),map=el.closest('.map').getBoundingClientRect();
+   return a.left>=0&&a.right<map.left+map.width*.25&&a.top<map.top+32;
+  }));
   assert.equal(await atom.evaluate(el=>getComputedStyle(el).animationName),'atom-drift');
   const electrons=atom.locator('.atom-electron');
   assert.equal(await electrons.count(),3);
@@ -83,7 +87,7 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
   assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   const mobileAtom=mobile.getByRole('link',{name:'GitHub profile'});
   const rect=await mobileAtom.boundingBox();
-  assert(rect && rect.width>=44 && rect.x>=0 && rect.x+rect.width<=390);
+  assert(rect && rect.width>=44 && rect.x>=0 && rect.x+rect.width<390*.3);
   assert.equal(await mobileAtom.evaluate(el=>getComputedStyle(el).animationName),'none');
   assert(await mobileAtom.locator('.atom-electron').evaluateAll(els=>els.every(el=>getComputedStyle(el).animationName==='none')));
   await mobile.locator('[data-project=legal]').tap();await mobile.getByRole('dialog').waitFor();
