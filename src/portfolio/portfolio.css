@@ -171,7 +171,7 @@ body:has(.map[data-paused]) .galaxy-drift{animation-play-state:paused}
 .card:focus-visible{border-radius:16px}
 .skip:focus{border-radius:8px}
 .space-stars{transform-origin:50% 47%;animation:sky-axial 100s ease-in-out infinite alternate}
-.galaxy-drift{animation-duration:62s}
+.galaxy-drift{animation-duration:52s}
 @keyframes sky-axial{from{transform:scale(1.07) rotate(-1.5deg)}to{transform:scale(1.07) rotate(1.5deg)}}
 body:has(.map[data-paused]) .space-stars{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.space-stars{animation:none;transform:none}.card{translate:none!important}}
@@ -180,7 +180,7 @@ body:has(.map[data-paused]) .space-stars{animation-play-state:paused}
 /* The space is open: all curves fade into the edges, with no enclosing shape. */
 .galaxy-haze{opacity:.47}
 .orbit-dust{opacity:.76}
-.spacetime-field{transform-box:view-box;transform-origin:800px 467px;animation:spacetime-breathe 72s ease-in-out infinite alternate}
+.spacetime-field{transform-box:view-box;transform-origin:800px 467px;animation:spacetime-breathe 60s ease-in-out infinite alternate}
 @keyframes spacetime-breathe{from{transform:rotate(-1.5deg) scale(.985);opacity:.82}to{transform:rotate(2.5deg) scale(1.055);opacity:1}}
 body:has(.map[data-paused]) .spacetime-field{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.spacetime-field{animation:none;transform:none}}
