@@ -195,4 +195,12 @@ input[aria-invalid="true"] { border: 2px solid #e84141; }
 .rule-impact-feature strong{font-size:clamp(.94rem,2.8vw,1.05rem);line-height:1.25}
 .rule-impact-feature small{color:#c8bbc0;font-size:.82rem}
 
-.portfolio-back { position:absolute; z-index:9; top:1rem; left:1rem; }
+
+/* The Nuclear artwork already carries the wordmark. Keep one accessible title. */
+.cover-title-accessible { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 620px) {
+ .cover-panel { width: 100%; min-width: 0; }
+ .cover-panel .historical-eye-stage { width: 100%; min-height: 0; }
+ .cover-panel .launch-logo { width: 100%; max-height: none; }
+ .cover-panel .hero-primary, .cover-panel .rule-impact-feature { width: min(100%, 22rem); }
+}

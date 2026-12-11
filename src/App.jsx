@@ -423,14 +423,10 @@ function Shell({ title, eyebrow = 'MISSION CONTROL', children }) {
 
 function Cover() {
   return <main className="cover-page">
-    <a className="button secondary compact portfolio-back" href="/">← AtlasEye portfolio</a>
     <section className="cover-panel" aria-labelledby="cover-title">
-      <p className="launch-kicker">ATLASEYE NUCLEAR</p>
+      <h1 id="cover-title" className="cover-title-accessible">Atlas Nuclear</h1>
       <HistoricalAtlasNuclearEye />
-      <p className="eyebrow">ATLASEYE</p>
-      <h1 id="cover-title">ATLASEYE</h1>
-      <p className="cover-copy">From concept to governed readiness.</p>
-      <a className="button primary hero-primary" href="/mission-control/" data-primary-cover-cta="true">ENTER ATLASEYE <span aria-hidden="true">→</span></a>
+      <a className="button primary hero-primary" href="/mission-control/" data-primary-cover-cta="true">ENTER MISSION CONTROL <span aria-hidden="true">→</span></a>
       <a className="rule-impact-feature" href="/rule-impact/"><span>DEMO</span><strong>A new NRC rule took effect. Is your next approval ready?</strong><small>Watch the 2-minute Atlas Nuclear demo with a fictional NRC rule</small></a>
     </section>
   </main>
