@@ -25,6 +25,12 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
   assert.equal(await p.title(),'AtlasEye | Project Portfolio');
   assert.equal(await p.locator('meta[name="robots"][content*="noindex"]').count(),0);
   assert.equal(await p.locator('.planet-surface').count(),5);
+  const galaxyLayers=await p.locator('.galaxy-drift,.spacetime-field').evaluateAll(els=>els.map(el=>{
+   const style=getComputedStyle(el);
+   return [style.animationDuration,style.animationDirection];
+  }));
+  assert.deepEqual(galaxyLayers,[['60s','alternate'],['52s','alternate']]);
+
   assert.equal(await p.locator('.center image').getAttribute('href'),'/brand/portfolio-eye.png');
   assert((await p.request.get(base+'/brand/portfolio-eye.png')).ok());
   assert.equal(await p.locator('[data-project=nuclear]').getAttribute('href'),'/nuclear/');
