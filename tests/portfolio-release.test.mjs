@@ -156,6 +156,17 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
    ['clients','https://limbianlaw.com/'],['scout',base+'/scout-demo/'],['moxie',base+'/moxie-demo/']]){
    await mobile.locator('[data-project='+id+'] .planet').tap();
    await mobile.waitForURL(u=>u.href.replace(/\/$/,'')===target.replace(/\/$/,''));
+   if(id==='legal'){
+    const law='https://yavorciklaw.com/';
+    await mobile.context().route(law,route=>route.fulfill({body:'Yavorcik Law public site'}));
+    const link=mobile.getByRole('link',{name:'Visit Yavorcik Law'});
+    assert.equal(await link.getAttribute('href'),law);
+    const bounds=await link.boundingBox();
+    assert(bounds.height>=44&&bounds.x+bounds.width<=390);
+    const [lawTab]=await Promise.all([mobile.waitForEvent('popup'),link.tap()]);
+    await lawTab.waitForURL(law);
+    await lawTab.close();
+   }
    await mobile.goto(base+'/');
   }
   for(const width of [320,390,430]){

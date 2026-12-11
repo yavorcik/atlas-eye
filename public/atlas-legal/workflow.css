@@ -7,7 +7,7 @@ main{width:min(100% - 2.25rem,68rem);margin:auto;padding:clamp(2rem,6vw,5rem) 0}
 header{padding:clamp(2.5rem,8vw,5rem) 0 2rem}
 h1{font-size:clamp(2.5rem,7vw,5.65rem);line-height:1.03;letter-spacing:-.065em;margin:.55rem 0 1rem}
 p{margin:0;color:var(--body)}
-header>p:last-child{font-size:clamp(1.08rem,2.25vw,1.4rem);max-width:43ch}
+header .lead{font-size:clamp(1.08rem,2.25vw,1.4rem);max-width:43ch}
 .eyebrow,.workflow li::before{color:var(--accent);font:600 .78rem/1.5 ui-monospace,monospace;letter-spacing:.15em;text-transform:uppercase}
 .workflow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0;gap:1.3rem;margin:1.35rem 0 2rem;list-style:none;counter-reset:stage}
 .workflow li{counter-increment:stage;position:relative;padding:1.1rem 0 0;border-top:1px solid #6777ae}
@@ -16,3 +16,7 @@ h2{font-size:1.15rem;line-height:1.25;margin:.65rem 0}
 .note{font-size:.9rem;color:#b8c4df}
 @media(max-width:790px){.workflow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:500px){.workflow{grid-template-columns:1fr;gap:1.1rem}}
+
+.live-site{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;margin-top:1.15rem;padding:.63rem 1rem;color:var(--ink);background:#26335d;border:1px solid #7f94e1;border-radius:.45rem;text-decoration:none;font-weight:700}
+.live-site:hover,.live-site:focus-visible{background:#35477c}
+.live-site:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
