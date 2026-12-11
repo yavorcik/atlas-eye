@@ -61,6 +61,21 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
   await githubTab.waitForURL('https://github.com/yavorcik');
   await githubTab.close();
 
+  const offer='https://www.upwork.com/services/product/2129755516643802954';
+  const satellite=p.getByRole('link',{name:'AI agent audit on Upwork'});
+  assert.equal(await satellite.getAttribute('href'),offer);
+  assert.equal(await satellite.getAttribute('target'),'_blank');
+  assert.equal(await satellite.innerText(),'');
+  assert(await satellite.evaluate(el=>{
+   const a=el.getBoundingClientRect(),map=el.closest('.map').getBoundingClientRect();
+   return a.left>map.left+map.width*.75&&a.right<=innerWidth&&a.top<map.top+32;
+  }));
+  assert.equal(await satellite.evaluate(el=>getComputedStyle(el).animationName),'satellite-drift');
+  await p.context().route(offer,route=>route.fulfill({body:'Upwork offer destination'}));
+  await satellite.focus();
+  const [upworkTab]=await Promise.all([p.waitForEvent('popup'),p.keyboard.press('Enter')]);
+  await upworkTab.waitForURL(offer);
+  await upworkTab.close();
   for(const [id,target,title] of [
    ['scout','/scout-demo/','Scout'],['moxie','/moxie-demo/','Moxie'],['legal','/atlas-legal/','Atlas Legal Workflows'],
   ]){
@@ -97,6 +112,10 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
   assert(rect && rect.width>=44 && rect.x>=0 && rect.x+rect.width<390*.3);
   assert.equal(await mobileAtom.evaluate(el=>getComputedStyle(el).animationName),'none');
   assert(await mobileAtom.locator('.atom-electron').evaluateAll(els=>els.every(el=>getComputedStyle(el).animationName==='none')));
+  const mobileSatellite=mobile.getByRole('link',{name:'AI agent audit on Upwork'});
+  const satelliteRect=await mobileSatellite.boundingBox();
+  assert(satelliteRect&&satelliteRect.width>=44&&satelliteRect.x>390*.7&&satelliteRect.x+satelliteRect.width<=390);
+  assert.equal(await mobileSatellite.evaluate(el=>getComputedStyle(el).animationName),'none');
   await mobile.locator('[data-project=legal]').tap();
   await mobile.waitForURL(base+'/atlas-legal/');
   assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
