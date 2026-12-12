@@ -109,7 +109,8 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
   assert(pdf.ok());
   assert.match(pdf.headers()['content-type'],/application\/pdf/);
   assert.equal((await pdf.body()).subarray(0,5).toString(),'%PDF-');
-  assert.equal(await p.locator('form,input,iframe').count(),0);
+  const gatecheckEmbed = preview ? 'iframe:not([title="Netlify Drawer"][src^="https://app.netlify.com/cdp/?"])' : 'iframe';
+  assert.equal(await p.locator('form,input,'+gatecheckEmbed).count(),0);
   await p.getByRole('link',{name:'← AtlasEye portfolio'}).click();
   await p.waitForURL(base+'/');
   assert.deepEqual(external,[]);
@@ -193,6 +194,25 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
     await lawTab.close();
    }
    await mobile.goto(base+'/');
+  }
+  for(const [width,height] of [[320,500],[375,600],[390,660],[430,740],[667,375]]){
+   await mobile.setViewportSize({width,height});
+   await mobile.goto(base+'/gatecheck/');
+   assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),width);
+   const title=await mobile.getByRole('heading',{name:'Gatecheck'}).boundingBox();
+   const planet=await mobile.locator('.hero .orbit').boundingBox();
+   const book=mobile.getByRole('link',{name:'Book on Upwork'});
+   const sample=mobile.getByRole('link',{name:'View sample report'});
+   const bookBounds=await book.boundingBox(),sampleBounds=await sample.boundingBox();
+   for(const box of [bookBounds,sampleBounds]){
+    assert(box&&box.height>=44&&box.x>=0&&box.x+box.width<=width&&box.y+box.height<=height,
+     `Both CTAs should fit on the first screen at ${width}×${height}`);
+   }
+   assert(planet&&title&&planet.x>=title.x+title.width-1,`Planet must clear heading at ${width}`);
+   assert.equal(await mobile.locator('.clouds').evaluate(el=>getComputedStyle(el).animationName),'none');
+   assert.match(await book.getAttribute('href'),/2129755516643802954$/);
+   assert.equal(await sample.getAttribute('href'),'/gatecheck/sample-audit.pdf');
+   assert.equal(await mobile.getByRole('link',{name:'AtlasEye portfolio'}).getAttribute('href'),'/');
   }
   for(const width of [320,390,430]){
    await mobile.setViewportSize({width,height:690});
