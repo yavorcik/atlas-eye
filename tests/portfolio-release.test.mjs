@@ -109,7 +109,8 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
   assert(pdf.ok());
   assert.match(pdf.headers()['content-type'],/application\/pdf/);
   assert.equal((await pdf.body()).subarray(0,5).toString(),'%PDF-');
-  assert.equal(await p.locator('form,input,iframe').count(),0);
+  const gatecheckEmbed = preview ? 'iframe:not([title="Netlify Drawer"][src^="https://app.netlify.com/cdp/?"])' : 'iframe';
+  assert.equal(await p.locator('form,input,'+gatecheckEmbed).count(),0);
   await p.getByRole('link',{name:'← AtlasEye portfolio'}).click();
   await p.waitForURL(base+'/');
   assert.deepEqual(external,[]);
