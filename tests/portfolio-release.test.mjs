@@ -25,10 +25,10 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
   assert.equal(await p.title(),'AtlasEye | Project Portfolio');
   assert.equal(await p.locator('meta[name="robots"][content*="noindex"]').count(),0);
   assert.equal(await p.locator('.planet-surface').count(),6);
-  const branch=p.locator('[data-feed=gatecheck] .living-bit');
+  const branch=p.locator('[data-feed=gatekeeper] .living-bit');
   assert(await branch.count()>=7);
   const x=await branch.first().getAttribute('x');
-  await p.waitForFunction(previous=>document.querySelector('[data-feed=gatecheck] .living-bit')?.getAttribute('x')!==previous,x);
+  await p.waitForFunction(previous=>document.querySelector('[data-feed=gatekeeper] .living-bit')?.getAttribute('x')!==previous,x);
   const galaxyLayers=await p.locator('.galaxy-drift,.spacetime-field').evaluateAll(els=>els.map(el=>{
    const style=getComputedStyle(el);
    return [style.animationDuration,style.animationDirection];
@@ -65,25 +65,7 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
   await githubTab.waitForURL('https://github.com/yavorcik');
   await githubTab.close();
 
-  const offer='https://www.upwork.com/services/product/2129755516643802954';
-  const satellite=p.getByRole('link',{name:'AI agent audit on Upwork'});
-  assert.equal(await satellite.getAttribute('href'),offer);
-  assert.equal(await satellite.getAttribute('target'),'_blank');
-  assert.equal(await satellite.innerText(),'');
-  assert(await satellite.evaluate(el=>{
-   const a=el.getBoundingClientRect(),map=el.closest('.map').getBoundingClientRect();
-   return a.left>map.left+map.width*.75&&a.right<=innerWidth&&a.top<map.top+32;
-  }));
-  const drift=await satellite.evaluate(el=>{
-   const a=el.getAnimations().find(item=>item.animationName==='satellite-drift');
-   return {duration:a.effect.getTiming().duration,positions:a.effect.getKeyframes().map(k=>k.transform)};
-  });
-  assert.deepEqual(drift,{duration:9000,positions:['translate(0px)','translate(-11px, 4px)','translate(-18px, 14px)']});
-  await p.context().route(offer,route=>route.fulfill({body:'Upwork offer destination'}));
-  await satellite.focus();
-  const [upworkTab]=await Promise.all([p.waitForEvent('popup'),p.keyboard.press('Enter')]);
-  await upworkTab.waitForURL(offer);
-  await upworkTab.close();
+  assert.equal(await p.locator('.upwork-satellite,[data-project=gatecheck]').count(),0);
   for(const [id,target,title] of [
    ['scout','/scout-demo/','Scout'],['moxie','/moxie-demo/','Moxie'],['legal','/atlas-legal/','Atlas Legal Workflows'],
   ]){
@@ -98,8 +80,26 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
     await p.waitForURL(base+'/');
    }else await p.goto(base+'/');
   }
-  await p.locator('[data-project=gatecheck]').focus();
+  await p.locator('[data-project=gatekeeper]').focus();
   await p.keyboard.press('Enter');
+  await p.waitForURL(base+'/gatekeeper/');
+  await p.getByRole('heading',{name:'Atlas Gatekeeper',exact:true}).waitFor();
+  await p.getByRole('link',{name:'Try the map demo'}).click();
+  await p.waitForURL('**/gatekeeper/#demo');
+  assert(await p.getByRole('heading',{name:/A device joined/}).isVisible());
+  assert(await p.getByText('No feed connected').isVisible());
+  await p.getByText('2. Watch',{exact:true}).click();
+  assert(await p.getByRole('heading',{name:/follows this connection/}).isVisible());
+  assert.equal(await p.locator('.denied:visible').count(),0);
+  await p.getByText('3. Review',{exact:true}).click();
+  assert(await p.getByRole('heading',{name:/Review opened/}).isVisible());
+  assert.equal(await p.locator('.denied:visible').count(),3);
+  assert(await p.getByText(/No device was blocked by Gatekeeper/).isVisible());
+  await p.getByText('See the fictional evidence (JSON)').click();
+  assert.equal(JSON.parse(await p.locator('pre').innerText()).result,'review');
+  assert.equal(await p.locator('form').count(),0);
+  assert.match(await p.getByRole('link',{name:'Book Gatecheck on Upwork'}).getAttribute('href'),/2129755516643802954$/);
+  await p.getByRole('link',{name:'View audit details'}).click();
   await p.waitForURL(base+'/gatecheck/');
   await p.getByRole('heading',{name:'Gatecheck',exact:true}).waitFor();
   assert.match(await p.locator('main').innerText(),/\$1,500 fixed/);
@@ -111,7 +111,9 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
   assert.equal((await pdf.body()).subarray(0,5).toString(),'%PDF-');
   const gatecheckEmbed = preview ? 'iframe:not([title="Netlify Drawer"][src^="https://app.netlify.com/cdp/?"])' : 'iframe';
   assert.equal(await p.locator('form,input,'+gatecheckEmbed).count(),0);
-  await p.getByRole('link',{name:'← AtlasEye portfolio'}).click();
+  await p.getByRole('link',{name:'Atlas Gatekeeper'}).click();
+  await p.waitForURL(base+'/gatekeeper/#gatecheck');
+  await p.getByRole('link',{name:'AtlasEye portfolio'}).click();
   await p.waitForURL(base+'/');
   assert.deepEqual(external,[]);
   await p.emulateMedia({reducedMotion:'reduce'});
@@ -136,10 +138,6 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
   assert(rect && rect.width>=44 && rect.x>=0 && rect.x+rect.width<390*.3);
   assert.equal(await mobileAtom.evaluate(el=>getComputedStyle(el).animationName),'none');
   assert(await mobileAtom.locator('.atom-electron').evaluateAll(els=>els.every(el=>getComputedStyle(el).animationName==='none')));
-  const mobileSatellite=mobile.getByRole('link',{name:'AI agent audit on Upwork'});
-  const satelliteRect=await mobileSatellite.boundingBox();
-  assert(satelliteRect&&satelliteRect.width>=44&&satelliteRect.x>390*.7&&satelliteRect.x+satelliteRect.width<=390);
-  assert.equal(await mobileSatellite.evaluate(el=>getComputedStyle(el).animationName),'none');
   for(const width of [320,390,430,768]){
    await mobile.setViewportSize({width,height:width===320?568:844});
    await mobile.waitForFunction(()=>{
@@ -174,12 +172,13 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
   await mobile.setViewportSize({width:390,height:844});
   await mobile.route('https://limbianlaw.com/',route=>route.fulfill({body:'Limbian Law destination'}));
   for(const [id,target] of [['nuclear',base+'/nuclear/'],['legal',base+'/atlas-legal/'],
-   ['clients','https://limbianlaw.com/'],['scout',base+'/scout-demo/'],['moxie',base+'/moxie-demo/'],['gatecheck',base+'/gatecheck/']]){
+   ['clients','https://limbianlaw.com/'],['scout',base+'/scout-demo/'],['moxie',base+'/moxie-demo/'],['gatekeeper',base+'/gatekeeper/']]){
    await mobile.locator('[data-project='+id+'] .planet').tap();
    await mobile.waitForURL(u=>u.href.replace(/\/$/,'')===target.replace(/\/$/,''));
-   if(id==='gatecheck'){
-    const book=await mobile.getByRole('link',{name:'Book on Upwork'}).boundingBox();
-    assert(book&&book.height>=44&&book.x+book.width<=390);
+   if(id==='gatekeeper'){
+    await mobile.getByRole('link',{name:'Try the map demo'}).tap();
+    await mobile.getByText('3. Review',{exact:true}).tap();
+    assert.equal(await mobile.locator('.denied:visible').count(),3);
     assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    }
    if(id==='legal'){
@@ -199,8 +198,7 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
    await mobile.setViewportSize({width,height});
    await mobile.goto(base+'/gatecheck/');
    assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),width);
-   const title=await mobile.getByRole('heading',{name:'Gatecheck'}).boundingBox();
-   const planet=await mobile.locator('.hero .orbit').boundingBox();
+   assert.equal(await mobile.locator('.planet,.orbit').count(),0);
    const book=mobile.getByRole('link',{name:'Book on Upwork'});
    const sample=mobile.getByRole('link',{name:'View sample report'});
    const bookBounds=await book.boundingBox(),sampleBounds=await sample.boundingBox();
@@ -208,11 +206,17 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
     assert(box&&box.height>=44&&box.x>=0&&box.x+box.width<=width&&box.y+box.height<=height,
      `Both CTAs should fit on the first screen at ${width}×${height}`);
    }
-   assert(planet&&title&&planet.x>=title.x+title.width-1,`Planet must clear heading at ${width}`);
-   assert.equal(await mobile.locator('.clouds').evaluate(el=>getComputedStyle(el).animationName),'none');
+
    assert.match(await book.getAttribute('href'),/2129755516643802954$/);
    assert.equal(await sample.getAttribute('href'),'/gatecheck/sample-audit.pdf');
-   assert.equal(await mobile.getByRole('link',{name:'AtlasEye portfolio'}).getAttribute('href'),'/');
+   assert.equal(await mobile.getByRole('link',{name:'Atlas Gatekeeper'}).getAttribute('href'),'/gatekeeper/#gatecheck');
+   await mobile.goto(base+'/gatekeeper/');
+   assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),width);
+   assert.equal(await mobile.locator('.planet').evaluate(el=>getComputedStyle(el,'::after').animationName),'none');
+   for(const button of ['Try the map demo','1. Join','2. Watch','3. Review']){
+    const box=await mobile.getByText(button,{exact:true}).boundingBox();
+    assert(box&&box.height>=44&&box.x>=0&&box.x+box.width<=width,button);
+   }
   }
   for(const width of [320,390,430]){
    await mobile.setViewportSize({width,height:690});

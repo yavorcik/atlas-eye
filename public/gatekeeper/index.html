@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas Gatekeeper | Network Defense · AtlasEye</title>
+<meta name="description" content="See which devices join your network, what they try to reach, and why Gatekeeper opens a review. Try the fictional network map.">
+<link rel="canonical" href="https://atlaseye.ai/gatekeeper/">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/gatekeeper/gatekeeper.css">
+</head>
+<body>
+<main>
+  <a class="back" href="/">← AtlasEye portfolio</a>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Network defense · Pilot</p>
+      <h1>Atlas Gatekeeper</h1>
+      <p class="lead">See who comes in. Know which doors they try.</p>
+      <p>Gatekeeper maps the parts of your network it can watch. It follows new connections and connects evidence across your Wi-Fi, firewall, and applications. If something needs a closer look, it tells you why.</p>
+      <a class="button primary" href="#demo">Try the map demo</a>
+    </div>
+    <div class="orbit" aria-hidden="true"><span class="planet"></span></div>
+  </header>
+
+  <section id="demo" aria-labelledby="demo-title">
+    <p class="eyebrow">Interactive lab replay · Fictional data</p>
+    <h2 id="demo-title">Follow one device through the network</h2>
+    <p>Pick a stage. The map shows what Gatekeeper knows at that point, and what it still can’t verify.</p>
+    <fieldset class="demo">
+      <legend>Replay stage</legend>
+      <input type="radio" name="stage" id="join" checked><label for="join">1. Join</label>
+      <input type="radio" name="stage" id="watch"><label for="watch">2. Watch</label>
+      <input type="radio" name="stage" id="review"><label for="review">3. Review</label>
+
+      <div class="map" aria-label="Fictional network map">
+        <div class="node entrance"><strong>Office Wi-Fi</strong><span>Watched entrance</span></div>
+        <div class="node device"><strong>New laptop</strong><span class="joined">Join observed</span><span class="assigned">Watch assigned</span><span class="flagged">Review opened</span></div>
+        <div class="targets" aria-label="Restricted services">
+          <div class="node target"><strong>Files</strong><span class="quiet">Restricted</span><span class="denied">Denied</span></div>
+          <div class="node target"><strong>Backups</strong><span class="quiet">Restricted</span><span class="denied">Denied</span></div>
+          <div class="node target"><strong>Admin</strong><span class="quiet">Restricted</span><span class="denied">Denied</span></div>
+        </div>
+        <div class="node blind"><strong>Guest Wi-Fi</strong><span>No feed connected</span></div>
+      </div>
+
+      <div class="panel join"><h3>A device joined. Its identity isn’t verified.</h3><p>The access point reports the laptop’s connection. A join on its own doesn’t trigger a security review.</p></div>
+      <div class="panel watch"><h3>Gatekeeper follows this connection.</h3><p>The access-point record and fresh IP lease match. Gatekeeper ties later events to this session, not just its IP address, which another device could reuse.</p></div>
+      <div class="panel review"><h3>Three restricted services denied access. Review opened.</h3><p>Gatekeeper matched all three firewall denials to the same session. Ten retries against Files would still count as one target. This is a reason to investigate, not proof of an intruder. No device was blocked by Gatekeeper.</p>
+        <details><summary>See the fictional evidence (JSON)</summary><pre>{
+  "session": "demo-laptop-01",
+  "source": "lab firewall",
+  "denied_targets": ["Files", "Backups", "Admin"],
+  "window_minutes": 5,
+  "application_access": "not verified",
+  "result": "review",
+  "containment": "none"
+}</pre></details>
+      </div>
+    </fieldset>
+  </section>
+
+  <section class="setup" aria-labelledby="setup-title">
+    <p class="eyebrow">Start with one entrance</p>
+    <h2 id="setup-title">Connect a feed. Verify coverage. Expand.</h2>
+    <p>The pilot starts read-only. Connect a supported event source, confirm what Gatekeeper can actually see, then add the next source. If an entrance has no feed, the map marks it as unmonitored rather than giving it an all-clear.</p>
+    <p>We’ve demonstrated join and rejoin tracking, firewall and application evidence, and on-call acknowledgment in controlled tests. Continuous office-wide coverage and automatic isolation are not verified. The pilot is not a self-serve download.</p>
+  </section>
+
+  <section id="gatecheck" class="audit" aria-labelledby="gatecheck-title">
+    <p class="eyebrow">Related service · Separate from network monitoring</p>
+    <h2 id="gatecheck-title">Gatecheck: AI agent security audit</h2>
+    <p>Before an AI agent handles real work, find out what it can access, what it can do, and when it has to ask. One workflow, tested with fictional records in staging. You get a scorecard, a ranked fix plan, and one focused retest.</p>
+    <p class="price"><strong>$1,500 fixed</strong> · 7-day delivery</p>
+    <div class="actions">
+      <a class="button" href="/gatecheck/">View audit details</a>
+      <a class="button" href="https://www.upwork.com/services/product/development-it-an-audit-and-fix-plan-for-one-ai-agent-workflow-2129755516643802954">Book Gatecheck on Upwork</a>
+    </div>
+  </section>
+</main>
+</body>
+</html>
