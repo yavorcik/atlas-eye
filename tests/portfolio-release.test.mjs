@@ -29,11 +29,11 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
   assert(await branch.count()>=7);
   const x=await branch.first().getAttribute('x');
   await p.waitForFunction(previous=>document.querySelector('[data-feed=gatekeeper] .living-bit')?.getAttribute('x')!==previous,x);
-  const galaxyLayers=await p.locator('.galaxy-drift,.spacetime-field').evaluateAll(els=>els.map(el=>{
+  const galaxyLayers=await p.locator('.space-stars,.galaxy-drift,.spacetime-field').evaluateAll(els=>els.map(el=>{
    const style=getComputedStyle(el);
-   return [style.animationDuration,style.animationDirection];
+   return style.animationName;
   }));
-  assert.deepEqual(galaxyLayers,[['60s','alternate'],['52s','alternate']]);
+  assert.deepEqual(galaxyLayers,['sky-axial','none','none']);
 
   assert.equal(await p.locator('.center image').getAttribute('href'),'/brand/portfolio-eye.png');
   assert((await p.request.get(base+'/brand/portfolio-eye.png')).ok());
