@@ -84,27 +84,31 @@ stage.addEventListener('pointerleave', resetEye);
   }
  }
  function paint(){
+  // Read interaction state before writing any SVG attributes.
+  const reduced=reduce.matches;
+  const focused=strands.map(tr=>tr.card.matches(':hover,:focus-visible'));
+  const phase=reduced?0:time*Math.PI*2/36;
   for(const [i,tr] of strands.entries()){
-   const active=tr.card.matches(':hover,:focus-visible');
-   const phase=reduce.matches?0:time*Math.PI*2/62;
+   const active=focused[i];
    const theta=.071*Math.sin(phase), r=.67, gain=mobile?.14:1;
-   if(!active||reduce.matches){
+   if(!active||reduced){
     tr.dx=gain*(tr.rx*(Math.cos(theta)-1)-tr.ry*Math.sin(theta)/r);
     tr.dy=gain*(r*tr.rx*Math.sin(theta)+tr.ry*(Math.cos(theta)-1));
    }
    if(mobile){tr.dx=Math.max(-2.5,Math.min(2.5,tr.dx));tr.dy=Math.max(-2,Math.min(2,tr.dy));}
    tr.card.style.translate=tr.dx.toFixed(2)+'px '+tr.dy.toFixed(2)+'px';
    const pulse=.5+.5*Math.sin(time*1.31-i*.38);
+   const travel=time*(.235+i*.009);
+   const wave=mobile?1.5:i===0?6:10;
    for(const bit of tr.bits){
-    const travel=time*(.153+i*.006);
     const drift=travel+bit.j/bit.n+(bit.row+1)*.043;
     const q=drift%1,t=bit.row?q*.78:q;
     const sample=t*120,index=Math.min(119,Math.floor(sample)), f=sample-index;
     const a=tr.samples[index], b=tr.samples[index+1];
-    const [x,y,nx,ny]=a.map((v,j)=>v+(b[j]-v)*f);
-    const wave=narrow.matches?1.5:i===0?6:10;
+    const x=a[0]+(b[0]-a[0])*f, y=a[1]+(b[1]-a[1])*f;
+    const nx=a[2]+(b[2]-a[2])*f, ny=a[3]+(b[3]-a[3])*f;
     const flex=wave*Math.pow(Math.sin(Math.PI*t),.85)*(Math.sin(time*2.15-t*7+i*.83)+.26*Math.sin(time*3+t*9));
-    const taper=bit.row*(narrow.matches?2:9)*(1-t)*(0.67+pulse*.5);
+    const taper=bit.row*(mobile?2:9)*(1-t)*(0.67+pulse*.5);
     const delta=flex+taper+Math.sin(t*20+time*2+bit.row)*1.45;
     const carry=t*t*(3-2*t);
     bit.el.setAttribute('x',(x+nx*delta+tr.dx*sx*carry).toFixed(1));
@@ -118,7 +122,7 @@ stage.addEventListener('pointerleave', resetEye);
   }
  }
  function tick(now){
-  if(last!==null)time+=Math.min(.045,(now-last)/1000);
+  if(last!==null)time+=Math.min(.2,(now-last)/1000);
   last=now;paint();frame=requestAnimationFrame(tick);
  }
  function sync(){
