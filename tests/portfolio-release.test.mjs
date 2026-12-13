@@ -65,7 +65,17 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
   await githubTab.waitForURL('https://github.com/yavorcik');
   await githubTab.close();
 
-  assert.equal(await p.locator('.upwork-satellite,[data-project=gatecheck]').count(),0);
+  assert.equal(await p.locator('[data-project=gatecheck]').count(),0);
+  const satellite=p.getByRole('link',{name:'AI agent audit on Upwork'});
+  const offer='https://www.upwork.com/services/product/2129755516643802954';
+  assert.equal(await satellite.getAttribute('href'),offer);
+  assert.equal(await satellite.getAttribute('target'),'_blank');
+  assert.equal(await satellite.evaluate(el=>getComputedStyle(el).animationName),'satellite-drift');
+  await p.context().route(offer,route=>route.fulfill({body:'Upwork offer'}));
+  await satellite.focus();
+  const [upworkTab]=await Promise.all([p.waitForEvent('popup'),p.keyboard.press('Enter')]);
+  await upworkTab.waitForURL(offer);
+  await upworkTab.close();
   for(const [id,target,title] of [
    ['scout','/scout-demo/','Scout'],['moxie','/moxie-demo/','Moxie'],['legal','/atlas-legal/','Atlas Legal Workflows'],
   ]){
@@ -132,6 +142,13 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
   }
   const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
   await mobile.goto(base+'/');
+  const mobileSatellite=mobile.getByRole('link',{name:'AI agent audit on Upwork'});
+  assert.equal(await mobileSatellite.evaluate(el=>getComputedStyle(el).animationName),'none');
+  assert(await mobileSatellite.evaluate(el=>{
+   const rect=el.getBoundingClientRect();
+   return rect.left>=0&&rect.right<=innerWidth&&rect.width>=44
+    && Boolean(document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2)?.closest('.upwork-satellite'));
+  }));
   assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   const mobileAtom=mobile.getByRole('link',{name:'GitHub profile'});
   const rect=await mobileAtom.boundingBox();
@@ -193,6 +210,13 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
     await lawTab.close();
    }
    await mobile.goto(base+'/');
+  const mobileSatellite=mobile.getByRole('link',{name:'AI agent audit on Upwork'});
+  assert.equal(await mobileSatellite.evaluate(el=>getComputedStyle(el).animationName),'none');
+  assert(await mobileSatellite.evaluate(el=>{
+   const rect=el.getBoundingClientRect();
+   return rect.left>=0&&rect.right<=innerWidth&&rect.width>=44
+    && Boolean(document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2)?.closest('.upwork-satellite'));
+  }));
   }
   for(const [width,height] of [[320,500],[375,600],[390,660],[430,740],[667,375]]){
    await mobile.setViewportSize({width,height});
