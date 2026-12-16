@@ -13,7 +13,7 @@ function section(id) {
 }
 
 test('agent offer and equal build paths precede process, examples and workshop', () => {
-  assert.match(page, /<h1[^>]*>AI agents that do work for you, behind the scenes\.<\/h1>/)
+  assert.match(page, /<h1[^>]*>Learn to build, manage and secure AI\.<\/h1>/)
   assert.match(page, /What does “headless” mean\?/)
   const order = ['services', 'process', 'examples', 'workshop', 'book', 'projects', 'case-study'].map(id => page.indexOf(`id="${id}"`))
   assert.ok(order.every((n, i) => n >= 0 && (i === 0 || n > order[i - 1])))

@@ -1,0 +1,69 @@
+/* Education-first landing page; retain the existing portfolio map below. */
+:root{--edu-red:#ff4c55;--edu-ink:#f7f6f8;--edu-muted:#d1d0d9;--edu-line:#ffffff21;--edu-surface:#111116}
+html{scroll-behavior:smooth;scroll-padding-top:25px}
+body{background:radial-gradient(ellipse at 90% 2%,#400b15aa,transparent 42%),#06070b;overflow-x:hidden}
+.sky-frame{position:fixed;inset:0;opacity:.48}
+.education-header{max-width:1240px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:26px;border-bottom:1px solid var(--edu-line)}
+.education-brand{text-decoration:none;font-weight:850;letter-spacing:-.045em;font-size:1.55rem;display:flex;align-items:center;gap:0}
+.education-brand>span:last-child{color:var(--edu-red)}
+.brand-mark{width:24px;height:24px;border:1.5px solid var(--edu-red);border-radius:50%;margin-right:10px;box-shadow:0 0 15px #f52b4966;display:grid;place-items:center}
+.brand-mark::after{content:'';background:var(--edu-red);width:8px;height:8px;border-radius:50%;box-shadow:0 0 10px var(--edu-red)}
+.education-header nav{display:flex;align-items:center;gap:clamp(15px,2.5vw,32px);font-size:.94rem;font-weight:600}
+.education-header nav a{text-decoration:none;color:#e3e0e6}
+.education-header nav a:hover{color:white;text-decoration:underline;text-underline-offset:5px}
+.education-nav-cta{padding:10px 17px;border:1px solid #ff4c5577;border-radius:6px}
+.education-main{display:block;min-height:0;max-width:1240px;width:100%}
+.education-hero{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,6vw,78px);align-items:center;padding:clamp(52px,8vw,98px) 0 54px}
+.education-eyebrow{margin:0 0 16px;font-weight:750;color:#ff9399;font-size:.84rem;letter-spacing:.075em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.education-eyebrow span{display:inline-block;width:24px;height:2px;background:var(--edu-red)}
+.hero-copy h1{font-size:clamp(3.55rem,6vw,5.55rem);font-weight:850;letter-spacing:-.065em;line-height:.99;margin:0 0 26px;color:var(--edu-ink)}
+.hero-copy h1 em{font-style:normal;color:var(--edu-red)}
+.education-lead{font-size:clamp(1.12rem,1.65vw,1.34rem);max-width:37ch;color:var(--edu-ink);margin:0 0 14px;line-height:1.5}
+.education-secondary{max-width:46ch;font-size:1rem;line-height:1.65;color:var(--edu-muted);margin:0}
+.education-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.education-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 19px;border-radius:6px;text-decoration:none;font-size:1rem;font-weight:750;border:1px solid transparent;transition:background .18s ease}
+.education-button.primary{background:#d92335;color:#fff;border-color:#ff5b68}
+.education-button.primary:hover{background:#b92130}
+.education-button.secondary{border-color:#a4a0ae66;background:#111218;color:#fff}
+.education-button.secondary:hover{background:#22232c}
+.framework-panel{border:1px solid #ffffff24;border-radius:16px;background:linear-gradient(145deg,#141318f5,#090a0df2);padding:clamp(20px,3vw,32px);box-shadow:0 20px 70px #0007}
+.framework-top{padding-bottom:19px;border-bottom:1px solid var(--edu-line)}
+.framework-code{font-family:ui-monospace,monospace;font-size:clamp(2.2rem,4vw,3.5rem);letter-spacing:-.09em;font-weight:800;line-height:1;color:#fff}
+.framework-code span{color:var(--edu-red)}
+.framework-top h2{font-size:1rem;font-weight:600;color:var(--edu-muted);margin:4px 0 0}
+.framework-grid{display:grid;grid-template-columns:1fr 1fr}
+.framework-grid article{padding:20px 10px 17px 0;display:flex;flex-direction:column;gap:12px;min-width:0}
+.framework-grid article:nth-child(even){border-left:1px solid var(--edu-line);padding-left:15px}
+.framework-grid article:nth-child(n+3){border-top:1px solid var(--edu-line)}
+.pillar-letter{font-size:1.5rem;color:#ff6e76;line-height:1.05;font-weight:850;font-family:ui-monospace,monospace}
+.framework-grid h3{margin:0 0 4px;font-size:1.1rem;letter-spacing:-.03em}
+.framework-grid p{font-size:.96rem;line-height:1.45;color:var(--edu-muted);margin:0}
+.framework-security{border-top:1px solid var(--edu-line);padding-top:17px}
+.framework-security strong{color:#ff9da4;font-size:1rem}
+.framework-security p{font-size:.96rem;color:var(--edu-muted);margin:4px 0 0}
+.education-learning{padding:24px 0 35px;border-top:1px solid var(--edu-line);border-bottom:1px solid var(--edu-line)}
+.education-learning h2,.project-intro h2{font-size:clamp(1.7rem,3vw,2.35rem);margin:0 0 8px;letter-spacing:-.04em;line-height:1.12}
+.education-learning p,.project-intro p{font-size:1rem;line-height:1.55;color:var(--edu-muted);max-width:68ch;margin:0}
+.learning-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.learning-links a{text-decoration:none;display:block;border:1px solid var(--edu-line);border-radius:8px;background:#12131aec;padding:18px;transition:border-color .18s}
+.learning-links a:hover{border-color:var(--edu-red)}
+.learning-links strong{display:block;margin-bottom:5px;font-size:1.05rem}.learning-links span{color:var(--edu-muted);font-size:1rem}
+.education-projects{padding:56px 0 24px}
+.project-intro{text-align:center;display:grid;justify-items:center;gap:6px;margin-bottom:22px}
+.education-projects .map{max-width:100%;margin-inline:auto}
+.education-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;max-width:1240px;padding-block:20px 30px;color:var(--edu-muted);border-top:1px solid var(--edu-line)}
+.education-footer p{margin:0;font-size:.95rem}
+.education-footer a:hover{color:white}
+.education-header a:focus-visible,.education-button:focus-visible,.learning-links a:focus-visible,.education-footer a:focus-visible{outline:3px solid #ff9298;outline-offset:4px}
+@media(max-width:850px){
+ .education-main{display:block;min-height:0}
+ .education-header{flex-wrap:wrap;padding-block:18px;gap:16px}
+ .education-header nav{gap:16px;flex-wrap:wrap}
+ .education-hero{grid-template-columns:1fr;padding:48px 0 36px;gap:34px;max-width:650px;margin:auto}
+ .hero-copy h1{font-size:clamp(3.15rem,10vw,5rem)}
+ .education-lead,.education-secondary{max-width:none}
+ .learning-links{grid-template-columns:1fr}
+ .education-projects{padding-top:36px}
+}
+@media(max-width:390px){.education-header nav{gap:12px;font-size:.82rem}.education-nav-cta{padding:8px 10px}.framework-grid article{padding-right:8px}.framework-grid article:nth-child(even){padding-left:10px}.framework-grid h3{font-size:1rem}.framework-grid p{font-size:.94rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sky-frame .space-stars{animation:none}}
