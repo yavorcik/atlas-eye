@@ -338,3 +338,16 @@ body:has(.map[data-paused]) .planet-surface{animation-play-state:paused}
 @media(max-width:850px){.upwork-satellite{inset-block-start:13px}}
 @media(max-width:360px){.upwork-satellite{inset-inline-end:2px}}
 @media(prefers-reduced-motion:reduce){.upwork-satellite,.satellite-craft,.satellite-beacon{animation:none}}
+
+
+/* AI on Trial: a small, independent broadcast satellite with a readable label. */
+.trial-satellite{position:absolute;z-index:3;inset-block-start:104px;inset-inline-end:4%;display:grid;justify-items:center;align-content:center;gap:0;width:88px;min-height:72px;text-decoration:none;border-radius:14px;background:radial-gradient(ellipse at 50% 36%,#f4315830,transparent 65%);animation:trial-drift 12s ease-in-out infinite alternate}
+.trial-craft{width:68px;display:block;filter:drop-shadow(0 0 4px #ff5b8990);pointer-events:none}
+.trial-label{color:#fff0f2;font:700 .77rem/1.25 system-ui,sans-serif;white-space:nowrap;letter-spacing:.02em;text-shadow:0 1px 5px #07070b;pointer-events:none}
+.trial-satellite:is(:hover,:focus-visible){animation-play-state:paused}
+.trial-satellite:is(:hover,:focus-visible) .trial-craft{filter:drop-shadow(0 0 8px #ff9cb7c2)}
+.trial-satellite:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.map[data-paused] .trial-satellite{animation-play-state:paused}
+@keyframes trial-drift{from{transform:translate(0,0)}to{transform:translate(-10px,-7px)}}
+@media(max-width:850px){.trial-satellite{inset-inline-end:2px;inset-block-start:auto;inset-block-end:0;width:80px;min-height:64px}.trial-craft{width:59px}.trial-label{font-size:.72rem}}
+@media(prefers-reduced-motion:reduce){.trial-satellite{animation:none}}
