@@ -1,0 +1,11 @@
+{
+  "voice": "Local Piper English voice",
+  "stages": [
+    "One suspicious trail. Four independent sources. No assumptions. This is a controlled test replay: fictional devices and identities, real defensive code and a real local A I investigator. A network observation arrives first. Praetor records the exact fictional trace and request, but this does not establish who is behind the connection or whether it is dangerous.",
+    "The identity source independently links the request to its destination session. Praetor follows the verified request trail instead of guessing from an IP address or attributing multiple accounts to the same person.",
+    "A matching policy record says the requested action is forbidden. Praetor opens a pending review, not a confirmed incident. It still needs the application\u2019s actual access decision.",
+    "A different network observation appears nearby. Praetor excludes it because the trace was not verified. The application receipt is overdue, so the existing case remains open and unverified. It does not fill the gap with an AI guess.",
+    "The application finally reports that it accepted the request even though the recorded policy forbade it. Praetor uses the event time and original lease, not the later arrival time, to associate the destination session. That is an evidence-backed policy mismatch, not proof of a particular hacker.",
+    "The local AI investigator receives only the verified facts and a list of approved next checks. It does not rewrite the evidence. The application and policy receipts support the review; the model contributes a proposed next step. No device was blocked. The suggested next step: check which policy version applied to the exact request. A difference between the deployed and recorded policy could explain the mismatch. Compare the approved control to see why legitimate activity should not open an incident."
+  ]
+}
