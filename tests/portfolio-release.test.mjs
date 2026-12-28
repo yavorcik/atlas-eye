@@ -92,10 +92,13 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
   }
   await p.locator('[data-project=gatekeeper]').focus();
   await p.keyboard.press('Enter');
-  await p.waitForURL(base+'/gatekeeper/');
-  await p.getByRole('heading',{name:'Atlas Gatekeeper',exact:true}).waitFor();
+  await p.waitForURL(base+'/praetor/');
+  await p.getByRole('heading',{name:'Praetor',exact:true}).waitFor();
+  assert(await p.locator('.praetor-mark img').isVisible());
+  const legacy=await p.request.get(base+'/gatekeeper/');
+  assert(legacy.ok()&&(await legacy.text()).includes('<h1>Praetor</h1>'));
   await p.getByRole('link',{name:'Try the map demo'}).click();
-  await p.waitForURL('**/gatekeeper/#demo');
+  await p.waitForURL('**/praetor/#demo');
   assert(await p.getByRole('heading',{name:/A device joined/}).isVisible());
   assert(await p.getByText('No feed connected').isVisible());
   await p.getByText('2. Watch',{exact:true}).click();
@@ -104,7 +107,7 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
   await p.getByText('3. Review',{exact:true}).click();
   assert(await p.getByRole('heading',{name:/Review opened/}).isVisible());
   assert.equal(await p.locator('.denied:visible').count(),3);
-  assert(await p.getByText(/No device was blocked by Gatekeeper/).isVisible());
+  assert(await p.getByText(/No device was blocked by Praetor/).isVisible());
   await p.getByText('See the fictional evidence (JSON)').click();
   assert.equal(JSON.parse(await p.locator('pre').innerText()).result,'review');
   assert.equal(await p.locator('form').count(),0);
@@ -121,8 +124,8 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
   assert.equal((await pdf.body()).subarray(0,5).toString(),'%PDF-');
   const gatecheckEmbed = preview ? 'iframe:not([title="Netlify Drawer"][src^="https://app.netlify.com/cdp/?"])' : 'iframe';
   assert.equal(await p.locator('form,input,'+gatecheckEmbed).count(),0);
-  await p.getByRole('link',{name:'Atlas Gatekeeper'}).click();
-  await p.waitForURL(base+'/gatekeeper/#gatecheck');
+  await p.getByRole('link',{name:'Praetor'}).click();
+  await p.waitForURL(base+'/praetor/#gatecheck');
   await p.getByRole('link',{name:'AtlasEye portfolio'}).click();
   await p.waitForURL(base+'/');
   assert.deepEqual(external,[]);
@@ -189,7 +192,7 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
   await mobile.setViewportSize({width:390,height:844});
   await mobile.route('https://limbianlaw.com/',route=>route.fulfill({body:'Limbian Law destination'}));
   for(const [id,target] of [['nuclear',base+'/nuclear/'],['legal',base+'/atlas-legal/'],
-   ['clients','https://limbianlaw.com/'],['scout',base+'/scout-demo/'],['moxie',base+'/moxie-demo/'],['gatekeeper',base+'/gatekeeper/']]){
+   ['clients','https://limbianlaw.com/'],['scout',base+'/scout-demo/'],['moxie',base+'/moxie-demo/'],['gatekeeper',base+'/praetor/']]){
    await mobile.locator('[data-project='+id+'] .planet').tap();
    await mobile.waitForURL(u=>u.href.replace(/\/$/,'')===target.replace(/\/$/,''));
    if(id==='gatekeeper'){
@@ -233,10 +236,11 @@ test('public portfolio and dedicated Nuclear page preserve existing routes',asyn
 
    assert.match(await book.getAttribute('href'),/2129755516643802954$/);
    assert.equal(await sample.getAttribute('href'),'/gatecheck/sample-audit.pdf');
-   assert.equal(await mobile.getByRole('link',{name:'Atlas Gatekeeper'}).getAttribute('href'),'/gatekeeper/#gatecheck');
-   await mobile.goto(base+'/gatekeeper/');
+   assert.equal(await mobile.getByRole('link',{name:'Praetor'}).getAttribute('href'),'/praetor/#gatecheck');
+   await mobile.goto(base+'/praetor/');
    assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),width);
-   assert.equal(await mobile.locator('.planet').evaluate(el=>getComputedStyle(el,'::after').animationName),'none');
+   assert(await mobile.locator('.praetor-mark img').isVisible());
+   assert(await mobile.locator('.praetor-mark img').evaluate(el=>el.complete&&el.naturalWidth>0));
    for(const button of ['Try the map demo','1. Join','2. Watch','3. Review']){
     const box=await mobile.getByText(button,{exact:true}).boundingBox();
     assert(box&&box.height>=44&&box.x>=0&&box.x+box.width<=width,button);

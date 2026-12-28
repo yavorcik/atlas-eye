@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Atlas Gatekeeper | Network Defense · AtlasEye</title>
-<meta name="description" content="See which devices join your network, what they try to reach, and why Gatekeeper opens a review. Try the fictional network map.">
-<link rel="canonical" href="https://atlaseye.ai/gatekeeper/">
+<title>Praetor | Network Defense · AtlasEye</title>
+<meta name="description" content="See which devices join your network, what they try to reach, and why Praetor opens a review. Try the fictional network map.">
+<link rel="canonical" href="https://atlaseye.ai/praetor/">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/gatekeeper/gatekeeper.css">
 </head>
@@ -15,15 +15,15 @@
   <header class="hero">
     <div>
       <p class="eyebrow">Network defense · Pilot</p>
-      <h1>Atlas Gatekeeper</h1>
+      <h1>Praetor</h1>
       <p class="lead">See who comes in. Know which doors they try.</p>
-      <p>Gatekeeper maps the parts of your network it can watch. It follows new connections and connects evidence across your Wi-Fi, firewall, and applications. If something needs a closer look, it tells you why.</p>
+      <p>Praetor maps the parts of your network it can watch. It follows new connections and connects evidence across your Wi-Fi, firewall, and applications. If something needs a closer look, it tells you why.</p>
       <div class="actions">
         <a class="button primary" href="#free-discovery">Request a free network map</a>
         <a class="button" href="#demo">Try the map demo</a>
       </div>
     </div>
-    <div class="orbit" aria-hidden="true"><span class="planet"></span></div>
+    <figure class="praetor-mark"><img src="/brand/praetor-brand-concept.png" width="1536" height="1024" alt="PRAETOR by AtlasEye — Detect. Investigate. Defend."></figure>
   </header>
 
   <section id="free-discovery" aria-labelledby="discovery-title">
@@ -32,14 +32,14 @@
     <p>On a short call, we’ll review the devices your router can see and put what we find into a simple map. This is for small businesses and people who run their own networks.</p>
     <p>We start with one part of your network. If you already have a local discovery tool and want to use it, we can walk through a device-only check after the network owner or authorized administrator approves the scope. No passwords, remote access, or software downloads required.</p>
     <p>You’ll see which devices were observed, which we couldn’t identify, and what we didn’t check. It’s a snapshot, not a security audit or ongoing monitoring.</p>
-    <a class="button primary" href="mailto:yavorcik@gmail.com?subject=Atlas%20Gatekeeper%20%7C%20Free%20network%20map&amp;body=Hi%20Marty%2C%0D%0A%0D%0AI%E2%80%99d%20like%20to%20schedule%20a%20free%20guided%20network%20map.%0D%0A%0D%0AName%20and%20business%20(if%20applicable)%3A%0D%0ABest%20times%20for%20a%20short%20call%3A">Email us to schedule</a>
+    <a class="button primary" href="mailto:yavorcik@gmail.com?subject=Atlas%20Praetor%20%7C%20Free%20network%20map&amp;body=Hi%20Marty%2C%0D%0A%0D%0AI%E2%80%99d%20like%20to%20schedule%20a%20free%20guided%20network%20map.%0D%0A%0D%0AName%20and%20business%20(if%20applicable)%3A%0D%0ABest%20times%20for%20a%20short%20call%3A">Email us to schedule</a>
     <p>Please don’t email passwords, IP addresses, router screenshots, or device lists. We’ll agree on what to review on the call.</p>
   </section>
 
   <section id="demo" aria-labelledby="demo-title">
     <p class="eyebrow">Interactive lab replay · Fictional data</p>
     <h2 id="demo-title">Follow one device through the network</h2>
-    <p>Pick a stage. The map shows what Gatekeeper knows at that point, and what it still can’t verify.</p>
+    <p>Pick a stage. The map shows what Praetor knows at that point, and what it still can’t verify.</p>
     <fieldset class="demo">
       <legend>Replay stage</legend>
       <input type="radio" name="stage" id="join" checked><label for="join">1. Join</label>
@@ -58,8 +58,8 @@
       </div>
 
       <div class="panel join"><h3>A device joined. Its identity isn’t verified.</h3><p>The access point reports the laptop’s connection. A join on its own doesn’t trigger a security review.</p></div>
-      <div class="panel watch"><h3>Gatekeeper follows this connection.</h3><p>The access-point record and fresh IP lease match. Gatekeeper ties later events to this session, not just its IP address, which another device could reuse.</p></div>
-      <div class="panel review"><h3>Three restricted services denied access. Review opened.</h3><p>Gatekeeper matched all three firewall denials to the same session. Ten retries against Files would still count as one target. This is a reason to investigate, not proof of an intruder. No device was blocked by Gatekeeper.</p>
+      <div class="panel watch"><h3>Praetor follows this connection.</h3><p>The access-point record and fresh IP lease match. Praetor ties later events to this session, not just its IP address, which another device could reuse.</p></div>
+      <div class="panel review"><h3>Three restricted services denied access. Review opened.</h3><p>Praetor matched all three firewall denials to the same session. Ten retries against Files would still count as one target. This is a reason to investigate, not proof of an intruder. No device was blocked by Praetor.</p>
         <details><summary>See the fictional evidence (JSON)</summary><pre>{
   "session": "demo-laptop-01",
   "source": "lab firewall",
@@ -76,7 +76,7 @@
   <section class="setup" aria-labelledby="setup-title">
     <p class="eyebrow">Start with one entrance</p>
     <h2 id="setup-title">Connect a feed. Verify coverage. Expand.</h2>
-    <p>The pilot starts read-only. Connect a supported event source, confirm what Gatekeeper can actually see, then add the next source. If an entrance has no feed, the map marks it as unmonitored rather than giving it an all-clear.</p>
+    <p>The pilot starts read-only. Connect a supported event source, confirm what Praetor can actually see, then add the next source. If an entrance has no feed, the map marks it as unmonitored rather than giving it an all-clear.</p>
     <p>We’ve demonstrated join and rejoin tracking, firewall and application evidence, and on-call acknowledgment in controlled tests. Continuous office-wide coverage and automatic isolation are not verified. The pilot is not a self-serve download.</p>
   </section>
 

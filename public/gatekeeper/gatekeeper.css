@@ -52,3 +52,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:3px 0 0;color:#cbe5f9}
  .node{padding:8px 6px}
 }
 @media(prefers-reduced-motion:reduce){.planet:after{animation:none}}
+
+/* Praetor identity; legacy URL and map evidence semantics are unchanged. */
+.praetor-mark{margin:0;min-width:0;border:1px solid #b68a4f55;border-radius:12px;overflow:hidden;background:#080808;box-shadow:0 0 28px #b68a4f20}
+.praetor-mark img{display:block;width:100%;height:auto}
+@media(max-width:540px){.hero h1,.hero .eyebrow{margin-right:0}.praetor-mark{width:min(100%,360px);justify-self:center}}
