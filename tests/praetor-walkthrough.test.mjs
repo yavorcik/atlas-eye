@@ -12,7 +12,7 @@ test('walkthrough faithfully renders captured checks, stays read-only, and works
   for(const width of [1440,390,320]){
    const p=await browser.newPage({viewport:{width,height:870},reducedMotion:'reduce'});
    const errors=[],nonReads=[],remote=[];
-   p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(!['GET','HEAD'].includes(r.method())&&!r.url().includes('/cdn-cgi/rum'))nonReads.push(r.url());if(/^https?:/.test(r.url())&&!r.url().startsWith(base)&&r.url()!=='https://static.cloudflareinsights.com/beacon.min.js/')remote.push(r.url());});
+   p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(!['GET','HEAD'].includes(r.method())&&!r.url().includes('/cdn-cgi/rum'))nonReads.push(r.url());if(/^https?:/.test(r.url())&&!r.url().startsWith(base)&&!r.url().startsWith('https://static.cloudflareinsights.com/beacon.min.js/'))remote.push(r.url());});
    await p.goto(base+'/praetor/');
    await p.getByRole('link',{name:'Start investigation walkthrough'}).click();
    await p.waitForURL(base+'/praetor/walkthrough/');
