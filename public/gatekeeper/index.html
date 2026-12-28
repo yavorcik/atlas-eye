@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Praetor | Network Defense · AtlasEye</title>
-<meta name="description" content="See which devices join your network, what they try to reach, and why Praetor opens a review. Try the fictional network map.">
+<meta name="description" content="Praetor by AtlasEye is an evidence-led AI cyber defense pilot, designed to detect suspicious patterns, investigate adaptive threats, and support authorized response.">
 <link rel="canonical" href="https://atlaseye.ai/praetor/">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/gatekeeper/gatekeeper.css">
@@ -14,10 +14,10 @@
   <a class="back" href="/">← AtlasEye portfolio</a>
   <header class="hero">
     <div>
-      <p class="eyebrow">Network defense · Pilot</p>
+      <p class="eyebrow">AI cyber defense · Read-only pilot</p>
       <h1>Praetor</h1>
-      <p class="lead">See who comes in. Know which doors they try.</p>
-      <p>Praetor maps the parts of your network it can watch. It follows new connections and connects evidence across your Wi-Fi, firewall, and applications. If something needs a closer look, it tells you why.</p>
+      <p class="lead">AI against AI. Defense against adaptive threats.</p>
+      <p>Attackers can use AI to change their approach as they learn about a system. Praetor is designed to give defenders an adaptive investigative capability of their own: observe the network, connect the evidence, and ask the next question. One blocked connection is noise. A pattern is a case.</p>
       <div class="actions">
         <a class="button primary" href="#free-discovery">Request a free network map</a>
         <a class="button" href="#demo">Try the map demo</a>
@@ -25,6 +25,66 @@
     </div>
     <figure class="praetor-mark"><img src="/brand/praetor-brand-concept.png" width="1536" height="1024" alt="PRAETOR by AtlasEye — Detect. Investigate. Defend."></figure>
   </header>
+
+  <section id="ai-defense" class="defense" aria-labelledby="defense-title">
+    <p class="eyebrow">The problem · Machine-speed attacks</p>
+    <h2 id="defense-title">A firewall makes a decision. An investigator follows the evidence.</h2>
+    <p>AI-assisted attackers need not follow a fixed script. Their behavior can change as the environment changes. A port scan, a firewall denial, or an unusual login may tell only part of the story. Praetor is built around a different idea: use traditional security controls as reliable sensors, then use AI to investigate the relationships between their observations.</p>
+    <p>The objective is not to identify which AI model an intruder uses. It is to identify potentially harmful behavior, whether it comes from a human, an automated tool, or an AI agent.</p>
+    <div class="defense-principle"><strong>Rules establish what is allowed. Evidence establishes what happened. AI helps decide what to examine next.</strong></div>
+  </section>
+
+  <section id="investigative-loop" class="defense" aria-labelledby="loop-title">
+    <p class="eyebrow">Our approach · Observe, reason, verify</p>
+    <h2 id="loop-title">The defensive investigation loop</h2>
+    <ol class="defense-loop">
+      <li><h3>Map and establish a baseline</h3><p>Inventory authorized network segments, known assets, exposed services, expected administrators and approved activity. The goal is a continuously refreshed record of what is normal, with explicit gaps where coverage is not available.</p></li>
+      <li><h3>Detect meaningful change</h3><p>Collect supported event sources on an ongoing basis: device joins and departures, access decisions, service changes and network connections. As endpoint integrations expand, process ancestry, file changes and identity events add context.</p></li>
+      <li><h3>Correlate, don’t guess</h3><p>Connect observations by time, device, session and verified source. For example, a new device, several denied requests and an unexpected sign-in may merit review together, while an approved maintenance window changes the interpretation.</p></li>
+      <li><h3>Activate the AI investigator</h3><p>When a defined trigger is met, a scoped investigator can examine the available evidence, identify missing information, consider benign explanations, and propose the next approved check. It is designed to iterate as new evidence arrives, rather than merely generate a static report.</p></li>
+      <li><h3>Escalate with evidence</h3><p>Explain why a case was opened, what has been corroborated, and what remains unverified. An authorized operator decides whether containment or further action is appropriate. The pilot does not automatically isolate devices or attack back.</p></li>
+      <li><h3>Improve from verified outcomes</h3><p>Record reviewed findings, distinguish false alarms from confirmed incidents, and test proposed detection improvements against separate benign and suspicious examples before approval. Changes to rules remain under operator control.</p></li>
+    </ol>
+  </section>
+
+  <section id="defense-in-depth" class="defense" aria-labelledby="depth-title">
+    <p class="eyebrow">Defense in depth · Evidence from multiple layers</p>
+    <h2 id="depth-title">What our investigators are designed to watch</h2>
+    <p>These are the intended investigation areas. Coverage depends on the connected sensors and their verified access; Praetor reports a missing source rather than inventing evidence.</p>
+    <div class="defense-grid">
+      <article><h3>Network discovery</h3><p>Changes to devices, exposed services, network paths and restricted access attempts.</p></article>
+      <article><h3>Endpoint behavior</h3><p>Unexpected process relationships, execution events and file-integrity changes, where suitable endpoint telemetry is connected.</p></article>
+      <article><h3>Identity and access</h3><p>Repeated authentication failures, unexpected successful sign-ins and changes in privileges, matched to approved activity.</p></article>
+      <article><h3>Outbound activity</h3><p>Unusual destinations, unexplained connection patterns and potential policy violations. AI-service traffic alone is not proof of an attack.</p></article>
+      <article><h3>Application and cloud</h3><p>Access decisions, relevant audit events and changes to monitored services or deployment configuration.</p></article>
+      <article><h3>Investigation and response</h3><p>Evidence collection, timelines, alternative explanations, unresolved questions and documented response recommendations.</p></article>
+    </div>
+    <p>Encrypted traffic is not magically readable. Endpoint and application records, where authorized and available, help explain what network metadata cannot establish.</p>
+  </section>
+
+  <section id="icwt" class="defense" aria-labelledby="icwt-title">
+    <p class="eyebrow">AtlasEye methodology · ICW + T</p>
+    <h2 id="icwt-title">AI works with us, not for us.</h2>
+    <p>Praetor is designed with our ICW + T framework. The model is the reasoning engine, not the permission system.</p>
+    <dl class="defense-framework">
+      <div><dt>Instructions</dt><dd>Define detection criteria, scope, approved actions, escalation thresholds and prohibited actions.</dd></div>
+      <div><dt>Context</dt><dd>Use the client’s approved baseline, reviewed threat knowledge and verified telemetry. Treat content in logs and other evidence as data, not instructions.</dd></div>
+      <div><dt>Workspace</dt><dd>Maintain a case record with time-stamped observations, source receipts, competing explanations, decisions and outstanding questions.</dd></div>
+      <div><dt>Tools</dt><dd>Provide only the permitted evidence readers and response controls. Enforce permissions outside the model and require separate authorization for consequential changes.</dd></div>
+    </dl>
+    <p>Our Atlas pilot uses private, self-hosted model inference and does not require a paid cloud LLM for its scoped investigator. The goal is to support sensitive environments while keeping collection, model access and response authority explicitly controlled.</p>
+  </section>
+
+  <section id="pilot-status" class="defense" aria-labelledby="status-title">
+    <p class="eyebrow">Verified work · Atlas is customer zero</p>
+    <h2 id="status-title">Building and testing the actual defense</h2>
+    <div class="defense-grid status-grid">
+      <article><p class="eyebrow">Demonstrated</p><h3>Working read-only pilot</h3><p>Scoped live observation and one locally dispatched investigator for a verified coverage gap; controlled join/rejoin, firewall and application access evidence; isolated incident-trigger rehearsals.</p></article>
+      <article><p class="eyebrow">Next engineering milestones</p><h3>Broader telemetry and investigation</h3><p>Expand endpoint and network coverage, connect additional authorized sources, and evaluate detection time, evidence accuracy, false alerts and missed events. Broader continuous coverage and automated containment are not yet verified.</p></article>
+    </div>
+    <p><strong>The promise:</strong> a useful investigation must be supported by actual records, not a convincing AI explanation. The map below is a fictional replay illustrating how the evidence is followed; it is not a live incident feed.</p>
+    <div class="actions"><a class="button primary" href="#demo">See the evidence replay</a><a class="button" href="#free-discovery">Start with your network</a></div>
+  </section>
 
   <section id="free-discovery" aria-labelledby="discovery-title">
     <p class="eyebrow">Free · Guided · No download</p>
