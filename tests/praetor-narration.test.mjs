@@ -16,11 +16,11 @@ test('recorded narration plays, follows stage transitions, and pauses without a 
   // Simulate the earlier browser-cached script being unusable.
   await page.route('**/praetor/walkthrough/walkthrough.js',route=>route.fulfill({contentType:'application/javascript',body:'throw new Error("stale script");'}));
   await page.goto(base+'/praetor/walkthrough/');
-  assert.equal(await page.locator('script[src*="walkthrough-audio"]').getAttribute('src'),'/praetor/walkthrough/walkthrough-audio-v2.js');
+  assert.equal(await page.locator('script[src*="walkthrough-audio"]').getAttribute('src'),'/praetor/walkthrough/walkthrough-audio-v3.js');
   assert(await page.locator('#narration-audio').evaluate(a=>a.controls));
-  assert.equal(await page.locator('#direct-audio').getAttribute('href'),'/praetor/walkthrough/audio/step-1.mp3');
+  assert.equal(await page.locator('#direct-audio').getAttribute('href'),'/praetor/walkthrough/audio-command/step-1.mp3');
   await page.getByRole('button',{name:'Start demo'}).click();
-  await page.waitForFunction(()=>{const a=document.querySelector('#narration-audio');return !a.paused&&a.currentTime>.15&&a.duration>20;});
+  await page.waitForFunction(()=>{const a=document.querySelector('#narration-audio');return !a.paused&&a.currentTime>.15&&a.duration>10;});
   assert.equal(await page.getByRole('button',{name:'Audio on'}).getAttribute('aria-pressed'),'true');
   assert.equal(await page.locator('#playback-status').innerText(),'Playing recorded narration.');
   await page.getByRole('button',{name:'Pause'}).click();
