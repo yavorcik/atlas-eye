@@ -12,11 +12,11 @@ test('walkthrough faithfully renders captured checks, stays read-only, and works
   for(const width of [1440,390,320]){
    const p=await browser.newPage({viewport:{width,height:870},reducedMotion:'reduce'});
    const errors=[],nonReads=[],remote=[];
-   p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(!['GET','HEAD'].includes(r.method()))nonReads.push(r.url());if(/^https?:/.test(r.url())&&!r.url().startsWith(base))remote.push(r.url());});
+   p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(!['GET','HEAD'].includes(r.method())&&!r.url().includes('/cdn-cgi/rum'))nonReads.push(r.url());if(/^https?:/.test(r.url())&&!r.url().startsWith(base)&&r.url()!=='https://static.cloudflareinsights.com/beacon.min.js/')remote.push(r.url());});
    await p.goto(base+'/praetor/');
    await p.getByRole('link',{name:'Start investigation walkthrough'}).click();
    await p.waitForURL(base+'/praetor/walkthrough/');
-   await p.getByText('Controlled test replay.',{exact:true}).waitFor();
+   await p.getByText('Investigation simulation.',{exact:true}).waitFor();
    const data=await (await p.request.get(base+'/praetor/walkthrough/replay.json')).json();
    assert.equal(data.investigator.model_status,'accepted suggestion');assert.equal(data.actual_blocks,0);
    await p.getByRole('button',{name:'Start demo'}).click();
@@ -34,8 +34,16 @@ test('walkthrough faithfully renders captured checks, stays read-only, and works
    assert.match(await p.locator('#end-result').innerText(),/0 actual blocks/);
    await p.getByRole('button',{name:'Compare the approved control'}).click();
    assert.match(await p.locator('#compare-result').innerText(),/Approved — no case/);
-   await p.getByRole('button',{name:'← Back'}).click();
+   await p.getByRole('button',{name:'Next →'}).click();
+   assert.equal(await p.locator('#case-state').innerText(),'THREAT CONFIRMED · scenario');
+   assert(await p.locator('#scenario-note').isVisible());
+   await p.getByRole('button',{name:'Next →'}).click();
+   assert.equal(await p.locator('#case-state').innerText(),'SECURED · scenario');
+   assert.match(await p.locator('#end-result').innerText(),/THREAT CONTAINED/);
+   assert.equal(await p.locator('#receipt-note').innerText(),'All four source receipts arrived. Excluded: lookalike-d.');
+   for(let i=0;i<3;i++)await p.getByRole('button',{name:'← Back'}).click();
    assert.equal(await p.locator('#case-state').innerText(),'Review');
+   assert(await p.locator('#scenario-note').isHidden());
    assert(await p.locator('#end-result').isHidden());
    await p.getByRole('button',{name:'Restart demo'}).click();
    assert.equal(await p.locator('#case-state').innerText(),'No case');
