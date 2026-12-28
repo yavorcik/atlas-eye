@@ -1,0 +1,200 @@
+{
+  "evidence_kind": "fictional receipt fixture",
+  "execution": "Actual offline defender_chain and local gated_investigator run on Atlas; no network attack or live production event",
+  "source_tests": 12,
+  "stages": [
+    {
+      "time": 11,
+      "board_status": "No case",
+      "case": null,
+      "receipts": [
+        {
+          "ref": "network-a",
+          "source": "network",
+          "event_second": 10,
+          "received_second": 11
+        }
+      ],
+      "missing_sources": [
+        "identity",
+        "policy",
+        "application"
+      ],
+      "attributed_session": null,
+      "app_outcome": "Not verified",
+      "outside_chain": [],
+      "next_receipt": null,
+      "finding": "No case \u2014 incomplete chain",
+      "actions": []
+    },
+    {
+      "time": 21,
+      "board_status": "No case",
+      "case": null,
+      "receipts": [
+        {
+          "ref": "network-a",
+          "source": "network",
+          "event_second": 10,
+          "received_second": 11
+        },
+        {
+          "ref": "identity-b",
+          "source": "identity",
+          "event_second": 20,
+          "received_second": 21
+        }
+      ],
+      "missing_sources": [
+        "policy",
+        "application"
+      ],
+      "attributed_session": null,
+      "app_outcome": "Not verified",
+      "outside_chain": [],
+      "next_receipt": null,
+      "finding": "No case \u2014 incomplete chain",
+      "actions": []
+    },
+    {
+      "time": 23,
+      "board_status": "Awaiting evidence",
+      "case": "review:trace-demo:request-demo",
+      "receipts": [
+        {
+          "ref": "network-a",
+          "source": "network",
+          "event_second": 10,
+          "received_second": 11
+        },
+        {
+          "ref": "identity-b",
+          "source": "identity",
+          "event_second": 20,
+          "received_second": 21
+        },
+        {
+          "ref": "policy-c",
+          "source": "policy",
+          "event_second": 22,
+          "received_second": 23
+        }
+      ],
+      "missing_sources": [
+        "application"
+      ],
+      "attributed_session": null,
+      "app_outcome": "Not verified",
+      "outside_chain": [],
+      "next_receipt": {
+        "source": "application",
+        "trace": "trace-demo",
+        "request": "request-demo",
+        "delivery": "Simulated only"
+      },
+      "finding": "No case \u2014 incomplete chain",
+      "actions": []
+    },
+    {
+      "time": 60,
+      "board_status": "Evidence overdue \u2014 not verified",
+      "case": "review:trace-demo:request-demo",
+      "receipts": [
+        {
+          "ref": "network-a",
+          "source": "network",
+          "event_second": 10,
+          "received_second": 11
+        },
+        {
+          "ref": "identity-b",
+          "source": "identity",
+          "event_second": 20,
+          "received_second": 21
+        },
+        {
+          "ref": "policy-c",
+          "source": "policy",
+          "event_second": 22,
+          "received_second": 23
+        }
+      ],
+      "missing_sources": [
+        "application"
+      ],
+      "attributed_session": null,
+      "app_outcome": "Not verified",
+      "outside_chain": [
+        "lookalike-d"
+      ],
+      "next_receipt": {
+        "source": "application",
+        "trace": "trace-demo",
+        "request": "request-demo",
+        "delivery": "Simulated only"
+      },
+      "finding": "No case \u2014 incomplete chain",
+      "actions": []
+    },
+    {
+      "time": 120,
+      "board_status": "Review",
+      "case": "review:trace-demo:request-demo",
+      "receipts": [
+        {
+          "ref": "network-a",
+          "source": "network",
+          "event_second": 10,
+          "received_second": 11
+        },
+        {
+          "ref": "identity-b",
+          "source": "identity",
+          "event_second": 20,
+          "received_second": 21
+        },
+        {
+          "ref": "policy-c",
+          "source": "policy",
+          "event_second": 22,
+          "received_second": 23
+        },
+        {
+          "ref": "application-c",
+          "source": "application",
+          "event_second": 35,
+          "received_second": 120
+        }
+      ],
+      "missing_sources": [],
+      "attributed_session": "session-c",
+      "app_outcome": "Accepted",
+      "outside_chain": [
+        "lookalike-d"
+      ],
+      "next_receipt": null,
+      "finding": "Review \u2014 cross-service access outside recorded approval",
+      "actions": []
+    }
+  ],
+  "comparison": {
+    "approved_policy": "Approved \u2014 no case",
+    "ambiguous_device_link": "App outcome verified; device link not verified",
+    "duplicate_and_reordered_same_case": true
+  },
+  "investigator": {
+    "model_status": "accepted suggestion",
+    "finding": "Review: policy mismatch",
+    "verified_fact": "The application accepted a request that the matching policy forbade.",
+    "unverified": "Neither compromise nor intent is established.",
+    "next_check": "Check which policy version applied to the exact request.",
+    "benign_explanation": "A difference between the deployed and recorded policy versions could explain the mismatch.",
+    "receipts": [
+      "application-c",
+      "policy-c"
+    ],
+    "actions_taken": [],
+    "runtime_seconds": 2.16
+  },
+  "actual_blocks": 0
+}
