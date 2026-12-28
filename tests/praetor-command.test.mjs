@@ -11,7 +11,7 @@ test('command theater dispatches and returns agents, preserves evidence and work
   browser=await chromium.launch({headless:true,args:['--mute-audio']});
   for(const width of [1440,390]){
    const p=await browser.newPage({viewport:{width,height:950}});
-   await p.goto(base+'/praetor/walkthrough/?legion=4');
+   await p.goto(base+'/praetor/walkthrough/?legion=5');
    await p.getByRole('button',{name:'Start demo'}).click();
    assert.equal(await p.locator('[data-agent=network]').count(),1);
    assert.equal(await p.locator('#commander-character').getAttribute('href'),'/praetor/walkthrough/legion/commander.webp');
@@ -34,6 +34,15 @@ test('command theater dispatches and returns agents, preserves evidence and work
    assert.equal(await p.locator('[data-agent=investigator]').count(),1);
    await p.waitForFunction(()=>document.querySelector('#command-seal').textContent==='REPORT READY',{},{timeout:8000});
    assert.match(await p.locator('#end-result').innerText(),/0 actual blocks/);
+   await p.getByRole('button',{name:'Next →'}).click();
+   assert.equal(await p.locator('#case-state').innerText(),'THREAT CONFIRMED · scenario');
+   assert.equal(await p.locator('#agent-fleet .agent-token').count(),2);
+   await p.getByRole('button',{name:'Next →'}).click();
+   assert.equal(await p.locator('#case-state').innerText(),'SECURED · scenario');
+   assert.match(await p.locator('#end-result').innerText(),/THREAT CONTAINED/);
+   assert(await p.locator('#scenario-note').isVisible());
+   await p.waitForFunction(()=>document.querySelector('#command-seal').textContent==='SECURED',{}, {timeout:8000});
+   await p.waitForFunction(()=>getComputedStyle(document.querySelector('#containment-lock')).opacity==='1',{}, {timeout:3000});
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),width);
    await p.close();
   }

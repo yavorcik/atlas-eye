@@ -5,10 +5,10 @@
 <title>Praetor | Follow a Suspicious Session</title>
 <meta name="description" content="Follow a controlled fictional evidence test through Praetor's real defensive investigation logic.">
 <link rel="canonical" href="https://atlaseye.ai/praetor/walkthrough/">
-<link rel="stylesheet" href="/praetor/walkthrough/command-v4.css">
+<link rel="stylesheet" href="/praetor/walkthrough/command-v5.css">
 <link rel="preload" as="image" href="/praetor/walkthrough/legion/commander.webp">
 <link rel="preload" as="image" href="/praetor/walkthrough/legion/specialist.webp">
-<script src="/praetor/walkthrough/walkthrough-audio-v4.js" defer></script>
+<script src="/praetor/walkthrough/walkthrough-audio-v5.js" defer></script>
 </head>
 <body>
 <main>
@@ -17,13 +17,13 @@
     <div><p class="eyebrow">PRAETOR · DETECT / INVESTIGATE / DEFEND</p><h1>Enter the command center.</h1><p class="lead">One suspicious trail. A commander. A squad of specialists. Four independent sources.</p></div>
     <img src="/brand/praetor-brand-concept.png" alt="Praetor by AtlasEye" width="1536" height="1024">
   </header>
-  <p class="disclosure"><strong>Controlled test replay.</strong> Fictional devices, services and identities. The defensive correlation code and a local AI investigator actually ran on Atlas on December 28, 2026. No real intruder, real customer data, offensive operation or automatic block. The evidence is a replay, not live monitoring. The commander and specialist deployments below are an illustrative visualization of the intended architecture; the actual test ran one local AI investigator.</p>
+  <p class="disclosure"><strong>Investigation simulation.</strong> Fictional scenario with captured correlation evidence and local AI analysis in stages 1–6; stages 7–8 illustrate authorized containment, not live enforcement.</p>
   <section class="console" aria-labelledby="stage-title">
     <div class="console-head"><div><p class="eyebrow" id="step-counter">STANDBY</p><h2 id="stage-title">A case begins with an observation.</h2></div><span class="badge" id="case-state">No case</span></div>
-    <div class="progress" role="progressbar" aria-label="Walkthrough progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><span id="progress-fill"></span></div>
+    <div class="progress" role="progressbar" aria-label="Walkthrough progress" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><span id="progress-fill"></span></div>
     <div class="controls"><button id="start" class="primary" disabled>Start demo</button><button id="audio" aria-pressed="true">Audio on</button><button id="previous" disabled>← Back</button><button id="next" disabled>Next →</button><button id="pause" disabled>Pause</button></div>
     <p class="tiny" id="audio-note">Recorded narration plays automatically when you start. Audio can be turned off; every stage also has written narration.</p>
-    <div class="audio-player"><audio id="narration-audio" controls preload="auto" src="/praetor/walkthrough/audio-command/step-1.mp3" aria-label="Walkthrough narration"></audio><span id="playback-status" role="status">Recorded audio ready.</span><a id="direct-audio" href="/praetor/walkthrough/audio-command/step-1.mp3" target="_blank" rel="noopener">Open current narration directly ↗</a></div>
+    <div class="audio-player"><audio id="narration-audio" controls preload="auto" src="/praetor/walkthrough/audio-story/step-1.mp3" aria-label="Walkthrough narration"></audio><span id="playback-status" role="status">Recorded audio ready.</span><a id="direct-audio" href="/praetor/walkthrough/audio-story/step-1.mp3" target="_blank" rel="noopener">Open current narration directly ↗</a></div>
 
     <section class="theater" id="theater" data-scene="0" aria-label="Illustrative Praetor command center">
       <div class="theater-hud"><span><i class="beacon"></i> COMMAND SIMULATION</span><span id="mission-clock">STANDBY</span><span id="squad-count">0 deployed</span></div>
@@ -54,13 +54,13 @@
             <image id="commander-character" href="/praetor/walkthrough/legion/commander.webp" x="-67" y="-124" width="134" height="205" preserveAspectRatio="xMidYMax meet"/>
             <text y="109">PRAETOR</text><text class="station-sub" y="130">COMMANDER</text>
           </g>
-          <g id="signal" transform="translate(152 110)"><circle r="58" fill="none" stroke="#ff6868" stroke-width="3"/><circle class="signal-pulse" r="58" fill="none" stroke="#ff6868" stroke-width="3"/><path d="M0-13L13 0 0 13-13 0Z" fill="#ff6868"/><text y="104">SIGNAL</text></g>
-          <g id="false-trail" transform="translate(400 55)"><circle r="22" fill="#17222f" stroke="#8290a4" stroke-dasharray="4 4"/><path d="M-8-8 8 8M8-8-8 8" stroke="#b4c0cf" stroke-width="3"/><text y="39">UNRELATED</text></g><g id="agent-fleet"></g>
+          <g id="signal" transform="translate(152 110)"><circle r="58" fill="none" stroke="#ff6868" stroke-width="3"/><circle class="signal-pulse" r="58" fill="none" stroke="#ff6868" stroke-width="3"/><g class="suspect-marker" transform="translate(0 -1)"><path d="M-23 18Q-21-2-13-16L0-25 13-16Q21-2 23 18L0 25Z" fill="#3d1721" stroke="#ff6868" stroke-width="2.5"/><path d="M-10-8L0-15 10-8V4L0 12-10 4Z" fill="#110c16" stroke="#ff9b8d" stroke-width="1.4"/><path d="M-7-1h5m4 0h5" stroke="#ff8e85" stroke-width="2.5" stroke-linecap="round"/></g><text y="104">SUSPECT SIGNAL</text></g>
+          <g id="false-trail" transform="translate(400 55)"><circle r="22" fill="#17222f" stroke="#8290a4" stroke-dasharray="4 4"/><path d="M-8-8 8 8M8-8-8 8" stroke="#b4c0cf" stroke-width="3"/><text y="39">UNRELATED</text></g><g id="agent-fleet"></g><g id="containment-lock" transform="translate(648 410)"><circle r="66" fill="#123c2e" stroke="#7ef1b2" stroke-width="4"/><path d="M-18-8V-19a18 18 0 0 1 36 0V-8" fill="none" stroke="#baffd6" stroke-width="6"/><rect x="-26" y="-8" width="52" height="37" rx="6" fill="#9cedb0"/><circle cy="8" r="4" fill="#123c2e"/><path d="M0 8v11" stroke="#123c2e" stroke-width="4"/><text y="91">SECURED</text></g>
         </svg>
       </div>
       <div class="order-panel"><div class="commander-portrait" aria-hidden="true"><img src="/praetor/walkthrough/legion/commander.webp" alt=""></div><div class="order-copy"><span class="eyebrow">COMMANDER'S ORDER</span><p id="command-order">Stand by. Await a verified observation.</p></div><span id="command-seal">WATCH</span></div>
       <div class="squad" id="squad" aria-label="Illustrated specialist roster"></div>
-      <div class="radio-log"><span class="eyebrow">RADIO TRAFFIC · dramatized</span><p id="radio-line">All stations standing by.</p><div class="mission-meter"><span id="proof-count">0 / 4 receipts linked</span><span>Read-only · no blocks</span></div></div>
+      <div class="radio-log"><span class="eyebrow">RADIO TRAFFIC · dramatized</span><p id="radio-line">All stations standing by.</p><div class="mission-meter"><span id="proof-count">0 / 4 receipts linked</span><span id="mission-limit">Read-only evidence</span></div></div>
     </section>
     <div class="board" aria-label="Illustrated lab network">
       <div class="route-label">EVIDENCE TRAIL · scope: fictional request-demo · lines represent linked evidence, not packet routes</div>
@@ -83,11 +83,11 @@
     </div>
     <p id="narration" class="narration" aria-live="polite">Press Start demo to walk through the evidence, one observation at a time.</p>
     <div class="evidence-grid">
-      <section aria-labelledby="receipt-title"><h3 id="receipt-title">Source receipts</h3><ol id="receipts"><li>None received yet.</li></ol><p id="receipt-note" class="tiny"></p></section>
+      <section aria-labelledby="receipt-title"><h3 id="receipt-title">Captured source receipts</h3><ol id="receipts"><li>None received yet.</li></ol><p id="receipt-note" class="tiny"></p></section>
       <section aria-labelledby="meaning-title"><h3 id="meaning-title">What that proves</h3><p id="proved">Nothing about an individual’s intent.</p><h3>Still unknown</h3><p id="unknown">No claim of compromise or identity.</p></section>
       <section aria-labelledby="agent-title"><h3 id="agent-title">Next investigative step</h3><p id="next-check">Wait for an independently supported event.</p><p class="tiny" id="agent-limit">The agent cannot change the network or its own permissions.</p></section>
     </div>
-    <p id="end-result" class="result" hidden></p>
+    <p id="scenario-note" class="disclosure" hidden><strong>Illustrative containment scenario.</strong> Additional findings and the response in this chapter are fictional; no real session was revoked.</p><p id="end-result" class="result" hidden></p>
     <div class="control-example" hidden id="control-example"><h3>What if the action was approved?</h3><p id="control-text"></p><button type="button" id="compare">Compare the approved control</button><p id="compare-result" class="result" hidden></p></div>
   </section>
   <section class="bottom"><h2>Actual test receipts, not a live alert.</h2><p id="test-summary">Loading the captured test result…</p><p>Read the minimized fictional fixture outputs, including the reviewed local model suggestion and the benign control. Praetor keeps the policy mismatch as a review, not proof of an intruder.</p><a href="/praetor/walkthrough/replay.json" download>Download the captured replay JSON</a> · <a href="/praetor/#demo">See the original device-join map</a></section>
