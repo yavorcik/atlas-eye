@@ -5,8 +5,10 @@
 <title>Praetor | Follow a Suspicious Session</title>
 <meta name="description" content="Follow a controlled fictional evidence test through Praetor's real defensive investigation logic.">
 <link rel="canonical" href="https://atlaseye.ai/praetor/walkthrough/">
-<link rel="stylesheet" href="/praetor/walkthrough/command-v3.css">
-<script src="/praetor/walkthrough/walkthrough-audio-v3.js" defer></script>
+<link rel="stylesheet" href="/praetor/walkthrough/command-v4.css">
+<link rel="preload" as="image" href="/praetor/walkthrough/legion/commander.webp">
+<link rel="preload" as="image" href="/praetor/walkthrough/legion/specialist.webp">
+<script src="/praetor/walkthrough/walkthrough-audio-v4.js" defer></script>
 </head>
 <body>
 <main>
@@ -26,7 +28,7 @@
     <section class="theater" id="theater" data-scene="0" aria-label="Illustrative Praetor command center">
       <div class="theater-hud"><span><i class="beacon"></i> COMMAND SIMULATION</span><span id="mission-clock">STANDBY</span><span id="squad-count">0 deployed</span></div>
       <div class="starfield">
-        <svg id="command-map" viewBox="0 0 800 520" role="img" aria-label="Animated shield commander at the center of a fictional network with four specialist stations">
+        <svg id="command-map" viewBox="0 0 800 520" role="img" aria-label="Futuristic Roman guard commander at the center of a fictional network with four specialist stations">
           <defs>
             <pattern id="map-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#d4b279" stroke-opacity=".09"/></pattern>
             <radialGradient id="map-glow"><stop stop-color="#8a642e" stop-opacity=".35"/><stop offset="1" stop-color="#080c15" stop-opacity="0"/></radialGradient>
@@ -41,16 +43,22 @@
           <g class="radar-rings" fill="none" stroke="#bc985a" stroke-opacity=".27"><circle cx="400" cy="260" r="82"/><circle cx="400" cy="260" r="139" stroke-dasharray="3 7"/><circle cx="400" cy="260" r="210" stroke-dasharray="2 12"/></g>
           <path class="radar-arc" d="M400 50 A210 210 0 0 1 610 260" fill="none" stroke="#d7b479" stroke-width="2" stroke-opacity=".3"/>
           <g class="command-links" fill="none"><path data-route="network" d="M400 260 152 110"/><path data-route="identity" d="M400 260 648 110"/><path data-route="policy" d="M400 260 152 410"/><path data-route="application" d="M400 260 648 410"/></g>
-          <g class="station" data-station="network" transform="translate(152 110)"><circle class="station-ring" r="48"/><use href="#network-symbol" x="-24" y="-24" width="48" height="48"/><text y="-66">NETWORK</text><text class="station-sub" y="70">ENTRY</text></g>
-          <g class="station" data-station="identity" transform="translate(648 110)"><circle class="station-ring" r="48"/><use href="#identity-symbol" x="-24" y="-24" width="48" height="48"/><text y="-66">IDENTITY</text><text class="station-sub" y="70">SESSION</text></g>
-          <g class="station" data-station="policy" transform="translate(152 410)"><circle class="station-ring" r="48"/><use href="#policy-symbol" x="-24" y="-24" width="48" height="48"/><text y="-66">POLICY</text><text class="station-sub" y="70">AUTHORITY</text></g>
-          <g class="station" data-station="application" transform="translate(648 410)"><circle class="station-ring" r="48"/><use href="#app-symbol" x="-24" y="-24" width="48" height="48"/><text y="-66">APPLICATION</text><text class="station-sub" y="70">DECISION</text></g>
-          <g id="boss" transform="translate(400 260)"><circle class="boss-halo" r="70"/><path class="boss-shield" d="M0-53L43-35 37 13Q28 39 0 54Q-28 39-37 13L-43-35Z" fill="url(#shield-metal)" stroke="#f4d899" stroke-width="2"/><path d="M0-43L33-29 28 10Q20 32 0 42Q-20 32-28 10L-33-29Z" fill="#13171d" stroke="#c2a06b"/><path d="M-23-3Q0-25 23-3Q0 19-23-3Z" fill="none" stroke="#efd6a0" stroke-width="3"/><circle cy="-3" r="8" fill="#efd6a0"/><circle cy="-3" r="4" fill="#13171d"/><text y="91">PRAETOR</text><text class="station-sub" y="113">COMMANDER</text></g>
+          <g class="station" data-station="network" transform="translate(152 110)"><circle class="station-ring" r="48"/><use href="#network-symbol" x="-24" y="-24" width="48" height="48"/><text y="-88">NETWORK</text><text class="station-sub" y="70">ENTRY</text></g>
+          <g class="station" data-station="identity" transform="translate(648 110)"><circle class="station-ring" r="48"/><use href="#identity-symbol" x="-24" y="-24" width="48" height="48"/><text y="-88">IDENTITY</text><text class="station-sub" y="70">SESSION</text></g>
+          <g class="station" data-station="policy" transform="translate(152 410)"><circle class="station-ring" r="48"/><use href="#policy-symbol" x="-24" y="-24" width="48" height="48"/><text y="-88">POLICY</text><text class="station-sub" y="70">AUTHORITY</text></g>
+          <g class="station" data-station="application" transform="translate(648 410)"><circle class="station-ring" r="48"/><use href="#app-symbol" x="-24" y="-24" width="48" height="48"/><text y="-88">APPLICATION</text><text class="station-sub" y="70">DECISION</text></g>
+          <g id="boss" transform="translate(400 260)">
+            <ellipse class="boss-aura" cx="0" cy="-8" rx="78" ry="106"/>
+            <ellipse class="boss-platform" cy="79" rx="67" ry="16"/>
+            <ellipse class="boss-platform-inner" cy="79" rx="47" ry="10"/>
+            <image id="commander-character" href="/praetor/walkthrough/legion/commander.webp" x="-67" y="-124" width="134" height="205" preserveAspectRatio="xMidYMax meet"/>
+            <text y="109">PRAETOR</text><text class="station-sub" y="130">COMMANDER</text>
+          </g>
           <g id="signal" transform="translate(152 110)"><circle r="58" fill="none" stroke="#ff6868" stroke-width="3"/><circle class="signal-pulse" r="58" fill="none" stroke="#ff6868" stroke-width="3"/><path d="M0-13L13 0 0 13-13 0Z" fill="#ff6868"/><text y="104">SIGNAL</text></g>
           <g id="false-trail" transform="translate(400 55)"><circle r="22" fill="#17222f" stroke="#8290a4" stroke-dasharray="4 4"/><path d="M-8-8 8 8M8-8-8 8" stroke="#b4c0cf" stroke-width="3"/><text y="39">UNRELATED</text></g><g id="agent-fleet"></g>
         </svg>
       </div>
-      <div class="order-panel"><div><span class="eyebrow">COMMANDER'S ORDER</span><p id="command-order">Stand by. Await a verified observation.</p></div><span id="command-seal">WATCH</span></div>
+      <div class="order-panel"><div class="commander-portrait" aria-hidden="true"><img src="/praetor/walkthrough/legion/commander.webp" alt=""></div><div class="order-copy"><span class="eyebrow">COMMANDER'S ORDER</span><p id="command-order">Stand by. Await a verified observation.</p></div><span id="command-seal">WATCH</span></div>
       <div class="squad" id="squad" aria-label="Illustrated specialist roster"></div>
       <div class="radio-log"><span class="eyebrow">RADIO TRAFFIC · dramatized</span><p id="radio-line">All stations standing by.</p><div class="mission-meter"><span id="proof-count">0 / 4 receipts linked</span><span>Read-only · no blocks</span></div></div>
     </section>
