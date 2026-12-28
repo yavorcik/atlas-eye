@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Praetor | Follow a Suspicious Session</title>
+<meta name="description" content="Follow a controlled fictional evidence test through Praetor's real defensive investigation logic.">
+<link rel="canonical" href="https://atlaseye.ai/praetor/walkthrough/">
+<link rel="stylesheet" href="/praetor/walkthrough/walkthrough.css">
+<script src="/praetor/walkthrough/walkthrough.js" defer></script>
+</head>
+<body>
+<main>
+  <a class="back" href="/praetor/">← Praetor by AtlasEye</a>
+  <header class="top">
+    <div><p class="eyebrow">PRAETOR · DETECT / INVESTIGATE / DEFEND</p><h1>Follow the suspect.</h1><p class="lead">One suspicious trail. Four independent sources. No assumptions.</p></div>
+    <img src="/brand/praetor-brand-concept.png" alt="Praetor by AtlasEye" width="1536" height="1024">
+  </header>
+  <p class="disclosure"><strong>Controlled test replay.</strong> Fictional devices, services and identities. The defensive correlation code and a local AI investigator actually ran on Atlas on December 28, 2026. No real intruder, real customer data, offensive operation or automatic block. The display is a playback, not live monitoring.</p>
+  <section class="console" aria-labelledby="stage-title">
+    <div class="console-head"><div><p class="eyebrow" id="step-counter">STANDBY</p><h2 id="stage-title">A case begins with an observation.</h2></div><span class="badge" id="case-state">No case</span></div>
+    <div class="progress" role="progressbar" aria-label="Walkthrough progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><span id="progress-fill"></span></div>
+    <div class="controls"><button id="start" class="primary">Start demo</button><button id="audio" aria-pressed="false">Audio off</button><button id="previous" disabled>← Back</button><button id="next" disabled>Next →</button><button id="pause" disabled>Pause</button></div>
+    <p class="tiny" id="audio-note">Optional narration uses an available local browser voice. All narration is also written on the screen.</p>
+    <div class="board" aria-label="Illustrated lab network">
+      <div class="route-label">EVIDENCE TRAIL · scope: fictional request-demo · lines represent linked evidence, not packet routes</div>
+      <div class="network" data-stage="0">
+        <svg class="trail" viewBox="0 0 900 250" preserveAspectRatio="none" aria-hidden="true">
+          <path data-hop="1" d="M150 55 L450 55"/>
+          <path data-hop="2" d="M450 55 L750 55"/>
+          <path data-hop="3" d="M750 55 L750 195"/>
+          <path data-hop="4" d="M750 195 L450 195"/>
+          <path class="unrelated" d="M150 195 L370 195"/>
+        </svg>
+        <article class="node" data-node="entry" data-state="idle"><span class="icon">01</span><div><h3>Network entry</h3><p id="entry-status">Waiting for observation</p></div></article>
+        <article class="node" data-node="identity" data-state="idle"><span class="icon">02</span><div><h3>Identity record</h3><p id="identity-status">No verified binding</p></div></article>
+        <article class="node" data-node="policy" data-state="idle"><span class="icon">03</span><div><h3>Policy check</h3><p id="policy-status">No decision received</p></div></article>
+        <article class="node" data-node="app" data-state="idle"><span class="icon">04</span><div><h3>Restricted application</h3><p id="app-status">Outcome not verified</p></div></article>
+        <article class="node" data-node="lookalike" data-state="idle"><span class="icon">×</span><div><h3>Unrelated observation</h3><p id="lookalike-status">Not linked</p></div></article>
+        <article class="node" data-node="investigator" data-state="idle"><span class="icon eye">◎</span><div><h3>Praetor investigator</h3><p id="investigator-status">Standing by</p></div></article>
+      </div>
+      <div class="legend"><span><i class="observed"></i> Receipt received</span><span><i class="attention"></i> Review / missing evidence</span><span><i class="excluded"></i> Outside verified chain</span></div>
+    </div>
+    <p id="narration" class="narration" aria-live="polite">Press Start demo to walk through the evidence, one observation at a time.</p>
+    <div class="evidence-grid">
+      <section aria-labelledby="receipt-title"><h3 id="receipt-title">Source receipts</h3><ol id="receipts"><li>None received yet.</li></ol><p id="receipt-note" class="tiny"></p></section>
+      <section aria-labelledby="meaning-title"><h3 id="meaning-title">What that proves</h3><p id="proved">Nothing about an individual’s intent.</p><h3>Still unknown</h3><p id="unknown">No claim of compromise or identity.</p></section>
+      <section aria-labelledby="agent-title"><h3 id="agent-title">Next investigative step</h3><p id="next-check">Wait for an independently supported event.</p><p class="tiny" id="agent-limit">The agent cannot change the network or its own permissions.</p></section>
+    </div>
+    <p id="end-result" class="result" hidden></p>
+    <div class="control-example" hidden id="control-example"><h3>What if the action was approved?</h3><p id="control-text"></p><button type="button" id="compare">Compare the approved control</button><p id="compare-result" class="result" hidden></p></div>
+  </section>
+  <section class="bottom"><h2>Actual test receipts, not a live alert.</h2><p id="test-summary">Loading the captured test result…</p><p>Read the minimized fictional fixture outputs, including the reviewed local model suggestion and the benign control. Praetor keeps the policy mismatch as a review, not proof of an intruder.</p><a href="/praetor/walkthrough/replay.json" download>Download the captured replay JSON</a> · <a href="/praetor/#demo">See the original device-join map</a></section>
+</main>
+</body>
+</html>
