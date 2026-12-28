@@ -1,6 +1,5 @@
 'use strict';
 const $=id=>document.getElementById(id);
-const nodes=['entry','identity','policy','app','lookalike','investigator'];
 let replay=null, current=-1, playing=false, audio=false, timer=null, generation=0;
 const narratives=[
   {title:'01 · An unexpected connection',focus:'entry',text:'A network observation arrives first. Praetor records the exact fictional trace and request, but this does not establish who is behind the connection or whether it is dangerous.',proved:'A network entry observation exists for this trace.',unknown:'Identity, policy authorization, application decision and intent.',check:'Wait for the identity provider’s independent binding.'},
