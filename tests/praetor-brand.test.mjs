@@ -19,6 +19,13 @@ test('Praetor brand, new and legacy routes, logo, and map replay',async()=>{
       await card.click();
       await p.waitForURL(base+'/praetor/');
       await p.getByRole('heading',{name:'Praetor',exact:true}).waitFor();
+      assert(await p.getByText('AI against AI. Defense against adaptive threats.',{exact:true}).isVisible());
+      assert.equal(await p.locator('.defense-loop li').count(),6);
+      assert.equal(await p.locator('#defense-in-depth article').count(),6);
+      assert.equal(await p.locator('.defense-framework dt').count(),4);
+      assert(await p.getByRole('heading',{name:'Working read-only pilot'}).isVisible());
+      assert(await p.getByText(/automated containment are not yet verified/).isVisible());
+      assert(await p.getByRole('heading',{name:'AI works with us, not for us.'}).isVisible());
       const logo=p.locator('.praetor-mark img');
       await logo.waitFor();
       assert(await logo.evaluate(el=>el.complete&&el.naturalWidth===1536));

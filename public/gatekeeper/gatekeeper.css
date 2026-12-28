@@ -57,3 +57,23 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:3px 0 0;color:#cbe5f9}
 .praetor-mark{margin:0;min-width:0;border:1px solid #b68a4f55;border-radius:12px;overflow:hidden;background:#080808;box-shadow:0 0 28px #b68a4f20}
 .praetor-mark img{display:block;width:100%;height:auto}
 @media(max-width:540px){.hero h1,.hero .eyebrow{margin-right:0}.praetor-mark{width:min(100%,360px);justify-self:center}}
+
+/* Praetor's evidence-led defense story. */
+.defense{padding:36px 0}
+.defense p{max-width:76ch}
+.defense-principle{margin-top:20px;padding:16px 20px;background:#121723;border-left:3px solid #bb9255;color:#ffe4ad;font-size:clamp(1rem,2.5vw,1.2rem)}
+.defense-loop{list-style:none;counter-reset:steps;padding:0;margin:20px 0 0;border-top:1px solid var(--line)}
+.defense-loop li{counter-increment:steps;display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.defense-loop li:before{content:counter(steps,decimal-leading-zero);grid-row:1/3;color:#dcba7f;font:700 1.3rem/1.5 ui-monospace,monospace}
+.defense-loop li h3,.defense-loop li p{margin:0;grid-column:2}
+.defense-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px;margin:20px 0}
+.defense-grid article{border-top:1px solid var(--line);padding:17px 0;min-width:0}
+.defense-grid article h3{color:var(--text)}
+.defense-grid article p{margin:.5em 0 0}
+.defense-framework{margin:18px 0;border-top:1px solid var(--line)}
+.defense-framework div{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,3fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.defense-framework dt{font-weight:700;color:#dcba7f}
+.defense-framework dd{margin:0;color:var(--muted)}
+.status-grid article{background:#111827;border:1px solid var(--line);border-radius:10px;padding:16px}
+.status-grid{gap:14px}
+@media(max-width:540px){.defense{padding:28px 0}.defense-grid{grid-template-columns:1fr;gap:0}.defense-loop li{grid-template-columns:30px minmax(0,1fr);gap:4px 10px}.defense-framework div{grid-template-columns:1fr;gap:4px}.status-grid{gap:12px}}
