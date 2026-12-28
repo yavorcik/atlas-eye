@@ -5,8 +5,8 @@
 <title>Praetor | Follow a Suspicious Session</title>
 <meta name="description" content="Follow a controlled fictional evidence test through Praetor's real defensive investigation logic.">
 <link rel="canonical" href="https://atlaseye.ai/praetor/walkthrough/">
-<link rel="stylesheet" href="/praetor/walkthrough/walkthrough.css">
-<script src="/praetor/walkthrough/walkthrough.js" defer></script>
+<link rel="stylesheet" href="/praetor/walkthrough/walkthrough-audio-v2.css">
+<script src="/praetor/walkthrough/walkthrough-audio-v2.js" defer></script>
 </head>
 <body>
 <main>
@@ -21,7 +21,7 @@
     <div class="progress" role="progressbar" aria-label="Walkthrough progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><span id="progress-fill"></span></div>
     <div class="controls"><button id="start" class="primary" disabled>Start demo</button><button id="audio" aria-pressed="true">Audio on</button><button id="previous" disabled>← Back</button><button id="next" disabled>Next →</button><button id="pause" disabled>Pause</button></div>
     <p class="tiny" id="audio-note">Recorded narration plays automatically when you start. Audio can be turned off; every stage also has written narration.</p>
-    <audio id="narration-audio" preload="auto" src="/praetor/walkthrough/audio/step-1.mp3" aria-label="Walkthrough narration"></audio>
+    <div class="audio-player"><audio id="narration-audio" controls preload="auto" src="/praetor/walkthrough/audio/step-1.mp3" aria-label="Walkthrough narration"></audio><span id="playback-status" role="status">Recorded audio ready.</span><a id="direct-audio" href="/praetor/walkthrough/audio/step-1.mp3" target="_blank" rel="noopener">Open current narration directly ↗</a></div>
     <div class="board" aria-label="Illustrated lab network">
       <div class="route-label">EVIDENCE TRAIL · scope: fictional request-demo · lines represent linked evidence, not packet routes</div>
       <div class="network" data-stage="0">
