@@ -11,9 +11,13 @@ test('command theater dispatches and returns agents, preserves evidence and work
   browser=await chromium.launch({headless:true,args:['--mute-audio']});
   for(const width of [1440,390]){
    const p=await browser.newPage({viewport:{width,height:950}});
-   await p.goto(base+'/praetor/walkthrough/?command=3');
+   await p.goto(base+'/praetor/walkthrough/?legion=4');
    await p.getByRole('button',{name:'Start demo'}).click();
    assert.equal(await p.locator('[data-agent=network]').count(),1);
+   assert.equal(await p.locator('#commander-character').getAttribute('href'),'/praetor/walkthrough/legion/commander.webp');
+   assert.equal(await p.locator('[data-agent=network] image').getAttribute('href'),'/praetor/walkthrough/legion/specialist.webp');
+   await p.waitForFunction(()=>Array.from(document.querySelectorAll('.specialist-portrait')).every(i=>i.complete&&i.naturalWidth>0));
+   assert.equal(await p.locator('.specialist-portrait').count(),5);
    assert.match(await p.locator('#squad-count').innerText(),/1 deployed/);
    await p.waitForFunction(()=>document.querySelector('#squad-count').textContent.startsWith('0 deployed'),{},{timeout:8000});
    assert.equal(await p.locator('#proof-count').innerText(),'1 / 4 receipts linked');
