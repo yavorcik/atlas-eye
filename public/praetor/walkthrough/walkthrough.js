@@ -1,15 +1,16 @@
 'use strict';
 const $=id=>document.getElementById(id);
-let replay=null, current=-1, playing=false, audio=false, timer=null, generation=0;
+let replay=null, current=-1, playing=false, audio=true, timer=null, generation=0;
+const player=$('narration-audio');
 const narratives=[
-  {title:'01 · An unexpected connection',focus:'entry',text:'A network observation arrives first. Praetor records the exact fictional trace and request, but this does not establish who is behind the connection or whether it is dangerous.',proved:'A network entry observation exists for this trace.',unknown:'Identity, policy authorization, application decision and intent.',check:'Wait for the identity provider’s independent binding.'},
+  {title:'01 · An unexpected connection',focus:'entry',text:'One suspicious trail. Four independent sources. No assumptions. This is a controlled test replay: fictional devices and identities, real defensive code and a real local AI investigator. A network observation arrives first. Praetor records the exact fictional trace and request, but this does not establish who is behind the connection or whether it is dangerous.',proved:'A network entry observation exists for this trace.',unknown:'Identity, policy authorization, application decision and intent.',check:'Wait for the identity provider’s independent binding.'},
   {title:'02 · Connect the identity evidence',focus:'identity',text:'The identity source independently links the request to its destination session. Praetor follows the verified request trail instead of guessing from an IP address or attributing multiple accounts to the same person.',proved:'A matching identity receipt has arrived for the destination session.',unknown:'Whether the destination permitted the requested action; the human actor’s identity.',check:'Check the policy receipt for the exact destination and request.'},
   {title:'03 · The policy forbids it',focus:'policy',text:'A matching policy record says the requested action is forbidden. Praetor opens a pending review, not a confirmed incident. It still needs the application’s actual access decision.',proved:'The network, identity and independent policy records align; a review is awaiting evidence.',unknown:'Did the application accept or deny the action?',check:'Request the missing application decision for this exact request and session.'},
   {title:'04 · The evidence is late',focus:'app',text:'A different network observation appears nearby. Praetor excludes it because the trace was not verified. The application receipt is overdue, so the existing case remains open and unverified. It does not fill the gap with an AI guess.',proved:'The unrelated observation is outside the verified chain; the original application receipt is still missing.',unknown:'Application outcome, device attribution and intent.',check:'Keep the same case open and request the missing receipt. Do not block on this incomplete record.'},
   {title:'05 · The application receipt arrives',focus:'app',text:'The application finally reports that it accepted the request even though the recorded policy forbade it. Praetor uses the event time and original lease, not the later arrival time, to associate the destination session. That is an evidence-backed policy mismatch, not proof of a particular hacker.',proved:'Four verified source receipts link cross-service access outside recorded approval to session-c.',unknown:'Intent, compromise and whether an authorized exception or stale policy explains the mismatch.',check:'Dispatch a scoped AI investigator to suggest the next permitted verification.'},
-  {title:'06 · AI investigates the mismatch',focus:'investigator',text:'The local AI investigator receives only the verified facts and a list of approved next checks. It does not rewrite the evidence. The application and policy receipts support the review; the model contributes a proposed next step. No device was blocked.',proved:'The deterministic evidence gate established the mismatch. The model’s suggested check passed its validation.',unknown:'Whether the mismatch was malicious. Neither compromise nor intent is established.',check:''}
+  {title:'06 · AI investigates the mismatch',focus:'investigator',text:'The local AI investigator receives only the verified facts and a list of approved next checks. It does not rewrite the evidence. The application and policy receipts support the review; the model contributes a proposed next step. No device was blocked. The suggested next step: check which policy version applied to the exact request. A difference between the deployed and recorded policy could explain the mismatch. Compare the approved control to see why legitimate activity should not open an incident.',proved:'The deterministic evidence gate established the mismatch. The model’s suggested check passed its validation.',unknown:'Whether the mismatch was malicious. Neither compromise nor intent is established.',check:''}
 ];
-function clearTimer(){if(timer!==null){clearTimeout(timer);timer=null;}generation++;if('speechSynthesis' in window)window.speechSynthesis.cancel();}
+function clearTimer(){if(timer!==null){clearTimeout(timer);timer=null;}generation++;player.onended=null;player.onerror=null;player.pause();}
 function setNode(name,state,label){document.querySelector('[data-node="'+name+'"]').dataset.state=state;$(name+'-status').textContent=label;}
 function renderNodes(i){
   document.querySelector('.network').dataset.stage=String(i+1);
@@ -24,6 +25,9 @@ function render(i){
   clearTimer();
   if(!replay||i<0||i>=narratives.length)return;
   current=i;
+  const url='/praetor/walkthrough/audio/step-'+(i+1)+'.mp3';
+  if(player.getAttribute('src')!==url)player.src=url;
+  else player.currentTime=0;
   const n=narratives[i], r=replay.stages[Math.min(i,4)], ai=replay.investigator;
   $('step-counter').textContent='STEP '+(i+1)+' / 6 · '+(i===5?'LOCAL INVESTIGATOR':'FIXTURE TIME +'+r.time+'S');
   $('stage-title').textContent=n.title;
@@ -50,26 +54,27 @@ function render(i){
   if(i===5){$('end-result').textContent='RESULT: review recorded · '+r.receipts.length+' linked receipts · '+replay.actual_blocks+' actual blocks · no proof of compromise.';playing=false;}
   schedule();
 }
-function localVoice(){
-  if(!('speechSynthesis' in window))return null;
-  const voices=window.speechSynthesis.getVoices().filter(v=>v.localService===true&&v.lang.toLowerCase().startsWith('en'));
-  return voices.find(v=>v.lang.toLowerCase()==='en-us')||voices[0]||null;
-}
 function schedule(){
   const id=generation;
   if(current<0)return;
   const next=()=>{if(id!==generation||!playing||current>=5)return;render(current+1);};
-  if(audio&&'SpeechSynthesisUtterance' in window){
-    const voice=localVoice();
-    if(voice){
-      const u=new SpeechSynthesisUtterance($('narration').textContent+(current===5?' Next check: '+$('next-check').textContent+'.':''));
-      u.voice=voice;u.rate=.92;
-      u.onend=()=>{if(id===generation&&playing&&current<5){clearTimeout(timer);timer=setTimeout(next,1200);}};
-      window.speechSynthesis.speak(u);
-      if(playing&&current<5)timer=setTimeout(next,45000);
-      return;
-    }
-    audio=false;$('audio').textContent='Audio off';$('audio').setAttribute('aria-pressed','false');$('audio-note').textContent='No local English browser voice is available. Follow the written narration.';
+  if(audio){
+    const unavailable=()=>{
+      if(id!==generation)return;
+      player.pause();
+      player.onended=null;
+      player.onerror=null;
+      audio=false;
+      $('audio').textContent='Audio off';
+      $('audio').setAttribute('aria-pressed','false');
+      $('audio-note').textContent='Audio could not play. Select Audio on to retry, or follow the written narration.';
+      if(playing&&current<5)timer=setTimeout(next,14000);
+    };
+    player.onended=()=>{if(id===generation&&playing&&current<5)timer=setTimeout(next,900);};
+    player.onerror=unavailable;
+    if(player.ended)player.currentTime=0;
+    player.play().catch(unavailable);
+    return;
   }
   if(playing&&current<5)timer=setTimeout(next,14000);
 }
@@ -78,7 +83,7 @@ $('start').addEventListener('click',()=>{playing=true;render(0);});
 $('previous').addEventListener('click',()=>{playing=false;render(current-1);});
 $('next').addEventListener('click',()=>{playing=false;render(current+1);});
 $('pause').addEventListener('click',()=>{if(current<0||current>=5)return;if(playing){playing=false;clearTimer();$('pause').textContent='Resume';}else{playing=true;$('pause').textContent='Pause';schedule();}});
-$('audio').addEventListener('click',()=>{clearTimer();audio=!audio;$('audio').textContent=audio?'Audio on':'Audio off';$('audio').setAttribute('aria-pressed',String(audio));$('audio-note').textContent='Optional narration uses an available local browser voice. All narration is also written on the screen.';if(current>=0)schedule();});
+$('audio').addEventListener('click',()=>{clearTimer();audio=!audio;$('audio').textContent=audio?'Audio on':'Audio off';$('audio').setAttribute('aria-pressed',String(audio));$('audio-note').textContent='Recorded narration plays automatically when you start. Audio can be turned off; every stage also has written narration.';if(current>=0)schedule();});
 $('compare').addEventListener('click',()=>{$('compare-result').hidden=false;$('compare-result').textContent=replay.comparison.approved_policy+' · Same test evidence with an approved policy. No incident case was created. Ambiguous device attribution was also tested separately: '+replay.comparison.ambiguous_device_link+'.';});
 window.addEventListener('pagehide',clearTimer);
 fetch('/praetor/walkthrough/replay.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('replay unavailable');return r.json();}).then(data=>{
