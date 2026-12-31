@@ -204,3 +204,10 @@ input[aria-invalid="true"] { border: 2px solid #e84141; }
  .cover-panel .launch-logo { width: 100%; max-height: none; }
  .cover-panel .hero-primary, .cover-panel .rule-impact-feature { width: min(100%, 22rem); }
 }
+
+/* Preserve the launch panel while placing the Passport story immediately below it. */
+.atlas-tag-feature { position: relative; z-index: 1; width: min(1100px, calc(100vw - 2rem)); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: clamp(1rem, 3vw, 2.5rem); align-items: center; margin: clamp(2rem, 6vh, 4rem) auto 1rem; padding: clamp(1rem, 2vw, 1.6rem); border: 1px solid var(--atlas-border); border-top: 2px solid var(--atlas-red); border-radius: 7px; background: linear-gradient(135deg, #151516, #080808); text-align: left; }
+.atlas-tag-copy h2 { margin: 0 0 .8rem; font-size: clamp(1.65rem, 3.4vw, 2.6rem); line-height: 1.13; letter-spacing: -.025em; }
+.atlas-tag-copy > p:last-child { margin: 0; color: var(--atlas-muted); }
+.atlas-tag-feature img { display: block; width: 100%; height: auto; border-radius: 4px; }
+@media (max-width: 760px) { .atlas-tag-feature { grid-template-columns: minmax(0, 1fr); } }
