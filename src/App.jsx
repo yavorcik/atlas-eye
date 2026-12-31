@@ -429,6 +429,14 @@ function Cover() {
       <a className="button primary hero-primary" href="/mission-control/" data-primary-cover-cta="true">ENTER MISSION CONTROL <span aria-hidden="true">→</span></a>
       <a className="rule-impact-feature" href="/rule-impact/"><span>DEMO</span><strong>A new NRC rule took effect. Is your next approval ready?</strong><small>Watch the 2-minute Atlas Nuclear demo with a fictional NRC rule</small></a>
     </section>
+    <section className="atlas-tag-feature" aria-labelledby="atlas-tag-title">
+      <div className="atlas-tag-copy">
+        <p className="eyebrow">ATLAS PASSPORT + TAG · PROTOTYPE WORKFLOW</p>
+        <h2 id="atlas-tag-title">The evidence travels with the component.</h2>
+        <p>From birth certificate to lifecycle history, a serialized Atlas Tag is designed to connect the physical component to its digital passport and supporting evidence.</p>
+      </div>
+      <img src="/brand/atlas-tag-inspector.webp" alt="Atlas Tag concept showing an inspector scanning a tagged metal component to open a demonstration component passport." width="1672" height="941" loading="lazy" decoding="async" />
+    </section>
   </main>
 }
 
