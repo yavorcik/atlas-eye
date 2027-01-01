@@ -434,8 +434,62 @@ function Cover() {
         <p className="eyebrow">ATLAS PASSPORT + TAG · PROTOTYPE WORKFLOW</p>
         <h2 id="atlas-tag-title">The evidence travels with the component.</h2>
         <p>From birth certificate to lifecycle history, a serialized Atlas Tag is designed to connect the physical component to its digital passport and supporting evidence.</p>
+        <a className="atlas-tag-spec-link" href="#atlas-tag-specifications">Explore Atlas Tag specifications <span aria-hidden="true">↓</span></a>
       </div>
       <img src="/brand/atlas-tag-inspector.webp" alt="Atlas Tag concept showing an inspector scanning a tagged metal component to open a demonstration component passport." width="1672" height="941" loading="lazy" decoding="async" />
+    </section>
+    <section className="atlas-tag-specs" id="atlas-tag-specifications" aria-labelledby="atlas-tag-spec-heading">
+      <header className="atlas-tag-spec-header">
+        <div>
+          <p className="eyebrow">ATLAS TAG · PRODUCT DESIGN SPECIFICATION</p>
+          <h2 id="atlas-tag-spec-heading">One secure identity.<br />Two physical form factors.</h2>
+          <p>Connect an individual component to its birth certificate and supporting records, from receipt through ownership and maintenance changes.</p>
+        </div>
+        <span className="atlas-tag-spec-status">PROTOTYPE IN DEVELOPMENT</span>
+      </header>
+      <figure className="atlas-tag-product-figure">
+        <img src="/brand/atlas-tag-product-concepts.webp" alt="AtlasEye Nuclear Industrial concept: rugged black identification tag with captive tether. Compact concept: thin circular branded NFC label with a ferrite-backed variant." width="1672" height="941" loading="lazy" decoding="async" />
+        <figcaption>Product concepts · final materials, dimensions, attachment and service conditions subject to validation.</figcaption>
+      </figure>
+      <div className="atlas-tag-model-grid">
+        <article className="atlas-tag-model">
+          <p className="atlas-tag-model-id">AT-I · INDUSTRIAL</p>
+          <h3>Pumps, valves &amp; metal equipment</h3>
+          <dl>
+            <dt>Form factor</dt><dd>Rugged encapsulated polymer enclosure with nonconductive scan face.</dd>
+            <dt>Metal compatibility</dt><dd>Ferrite-backed, on-metal NFC antenna design.</dd>
+            <dt>Attachment concept</dt><dd>Captive tether or approved identification holder; no modification of the component.</dd>
+            <dt>Initial use</dt><dd>Warehouse inventory, approved packaging and handling identification.</dd>
+          </dl>
+        </article>
+        <article className="atlas-tag-model">
+          <p className="atlas-tag-model-id">AT-C · COMPACT</p>
+          <h3>Electronics &amp; smaller components</h3>
+          <dl>
+            <dt>Form factor</dt><dd>Thin printed polymer label with protected NFC inlay and visible serial number.</dd>
+            <dt>Surface compatibility</dt><dd>Nonmetal label, or ferrite-backed variant for approved metal surfaces.</dd>
+            <dt>Attachment concept</dt><dd>Surface-compatible adhesive on approved casing or packaging.</dd>
+            <dt>Initial use</dt><dd>Electronics inventory, documentation handoff and small asset tracking.</dd>
+          </dl>
+        </article>
+      </div>
+      <div className="atlas-tag-security">
+        <p className="eyebrow">SECURITY ARCHITECTURE · DESIGN TARGETS</p>
+        <h3>Identity, encryption and evidence integrity</h3>
+        <div className="atlas-tag-security-grid">
+          <article><strong>AES-128</strong><span>Selected chip capability</span><p>NXP NTAG 424 DNA supports AES-128 cryptography, mutual authentication and protected file access.</p></article>
+          <article><strong>Secure tap</strong><span>Selected chip capability</span><p>Secure Dynamic Messaging (SDM/SUN) supports a changing authenticated message on each tap. Server-side verification and replay controls are planned.</p></article>
+          <article><strong>Type 4 NFC</strong><span>Selected chip interface</span><p>13.56 MHz, ISO/IEC 14443-A, NFC Forum Type 4. A compatible phone is intended to open the passport through a browser.</p></article>
+          <article><strong>Controlled access</strong><span>Platform design target</span><p>Per-tag key management, encrypted transport and storage, authenticated users and permissions for protected evidence.</p></article>
+          <article><strong>SHA-256</strong><span>Software demonstration</span><p>Birth-record fingerprints and separate revision history support evidence integrity checks. A fingerprint alone is not proof of authenticity.</p></article>
+          <article><strong>Lifecycle record</strong><span>Software demonstration</span><p>Retain the original birth record and link later evidence and review decisions to the same component identity. Authorized quality personnel retain acceptance authority.</p></article>
+        </div>
+        <p className="atlas-tag-source">Chip capabilities: <a href="https://www.nxp.com/docs/en/data-sheet/NT4H2421Gx.pdf" target="_blank" rel="noopener noreferrer">NXP NTAG 424 DNA data sheet</a> and <a href="https://www.nxp.com/docs/en/application-note/AN12196.pdf" target="_blank" rel="noopener noreferrer">NXP secure messaging application note</a>.</p>
+      </div>
+      <aside className="atlas-tag-validation" aria-label="Prototype readiness">
+        <strong>Current validation status</strong>
+        <p>Software demonstrations use fictional records. Physical tag provisioning, phone scanning, cryptographic enrollment, replay rejection and production access controls are not yet validated. Neither form factor is nuclear-qualified. Final mounting, environmental suitability and component acceptance require customer engineering and QA approval. Atlas does not replace those decisions.</p>
+      </aside>
     </section>
   </main>
 }

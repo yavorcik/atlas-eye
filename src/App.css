@@ -211,3 +211,36 @@ input[aria-invalid="true"] { border: 2px solid #e84141; }
 .atlas-tag-copy > p:last-child { margin: 0; color: var(--atlas-muted); }
 .atlas-tag-feature img { display: block; width: 100%; height: auto; border-radius: 4px; }
 @media (max-width: 760px) { .atlas-tag-feature { grid-template-columns: minmax(0, 1fr); } }
+
+/* Atlas Tag product specifications: independent of the private workspace and demo. */
+.atlas-tag-copy > p:not(.eyebrow) { margin: 0 0 1rem; color: var(--atlas-muted); }
+.atlas-tag-spec-link { display: inline-flex; gap: .5rem; color: #ffb6b8; font-weight: 800; text-underline-offset: .22em; }
+.atlas-tag-specs { position: relative; z-index: 1; width: min(1100px, calc(100vw - 2rem)); min-width: 0; margin: 1rem auto clamp(1rem, 4vw, 3rem); padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--atlas-border); border-top: 2px solid var(--atlas-red); border-radius: 7px; background: linear-gradient(145deg, #141416, #070708); text-align: left; scroll-margin-top: 1rem; }
+.atlas-tag-spec-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.atlas-tag-spec-header h2 { margin: 0; line-height: 1.12; font-size: clamp(1.75rem, 3.9vw, 3.15rem); letter-spacing: -.035em; }
+.atlas-tag-spec-header p:not(.eyebrow) { color: var(--atlas-muted); max-width: 65ch; margin: .8rem 0 1.2rem; }
+.atlas-tag-spec-status { flex: none; color: #ffcead; background: #21170f; border: 1px solid #885939; padding: .4rem .65rem; font-size: .7rem; letter-spacing: .08em; font-weight: 800; }
+.atlas-tag-product-figure { margin: .5rem 0 1.3rem; }
+.atlas-tag-product-figure img { display: block; width: 100%; height: auto; border: 1px solid #414146; border-radius: 4px; }
+.atlas-tag-product-figure figcaption { margin-top: .5rem; color: #c2bfc3; font-size: .83rem; }
+.atlas-tag-model-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.atlas-tag-model { min-width: 0; border: 1px solid var(--atlas-border); border-top: 2px solid #aa363b; background: #101012; padding: clamp(.9rem, 2vw, 1.35rem); }
+.atlas-tag-model-id { margin: 0 0 .4rem; color: #ff999c; font-weight: 850; font-size: .77rem; letter-spacing: .13em; }
+.atlas-tag-model h3 { font-size: clamp(1.1rem, 2.3vw, 1.5rem); line-height: 1.2; margin: 0 0 1rem; }
+.atlas-tag-model dl { margin: 0; }
+.atlas-tag-model dt { font-size: .72rem; text-transform: uppercase; color: #c7c7cc; font-weight: 850; letter-spacing: .08em; margin-top: .75rem; border-top: 1px solid #303034; padding-top: .65rem; }
+.atlas-tag-model dd { margin: .22rem 0 0; color: #f0f0f2; font-size: .94rem; overflow-wrap: anywhere; }
+.atlas-tag-security { margin: 2rem 0 1rem; }
+.atlas-tag-security h3 { margin: 0 0 1rem; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.2; }
+.atlas-tag-security-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.atlas-tag-security-grid article { display: flex; flex-direction: column; min-width: 0; gap: .4rem; border: 1px solid var(--atlas-border); background: #0a0a0c; padding: 1rem; }
+.atlas-tag-security-grid strong { color: #fff; font-size: 1.25rem; line-height: 1.15; }
+.atlas-tag-security-grid span { color: #ffb1b4; font-weight: 800; font-size: .7rem; text-transform: uppercase; letter-spacing: .07em; }
+.atlas-tag-security-grid p { color: var(--atlas-muted); margin: .15rem 0 0; font-size: .9rem; }
+.atlas-tag-source { color: #c0c0c6; font-size: .82rem; overflow-wrap: anywhere; }
+.atlas-tag-source a { color: #ffd1d1; text-underline-offset: .14em; }
+.atlas-tag-validation { border: 1px solid #6b4b35; border-left: 3px solid #e0a46e; background: #1a1310; padding: 1rem; }
+.atlas-tag-validation strong { color: #fbd2ac; font-size: .95rem; }
+.atlas-tag-validation p { color: #e5d9d3; font-size: .89rem; margin: .45rem 0 0; }
+@media (max-width: 760px) { .atlas-tag-spec-header { flex-direction: column; gap: .25rem; } .atlas-tag-security-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .atlas-tag-model-grid, .atlas-tag-security-grid { grid-template-columns: minmax(0, 1fr); } }
